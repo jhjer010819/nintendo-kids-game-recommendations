@@ -125,6 +125,10 @@ function siteChrome({ title, description, active, body, jsonLd, nest = "" }) {
   const contact = nest ? "../contact.html" : "./contact.html";
   const privacy = nest ? "../privacy.html" : "./privacy.html";
   const terms = nest ? "../terms.html" : "./terms.html";
+  // Game detail pages are renewed separately and keep their current footer.
+  const quiz = nest
+    ? ""
+    : `\n      <a href="https://mymallow.cloud/quiz/" rel="noopener noreferrer">퀴즈</a>`;
   return `<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -167,7 +171,7 @@ ${body}
       <a href="${about}">About</a>
       <a href="${contact}">Contact</a>
       <a href="${privacy}">Privacy Policy</a>
-      <a href="${terms}">Terms</a>
+      <a href="${terms}">Terms</a>${quiz}
     </nav>
     <p class="footer-note">닌텐도 게임 추천 · 마이멜로(MyMallow)</p>
   </footer>
