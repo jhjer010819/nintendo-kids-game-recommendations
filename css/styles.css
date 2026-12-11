@@ -611,16 +611,6 @@ body::before {
   line-height: 1;
 }
 
-.fit-label.is-safe,
-.fit-label.is-watch {
-  padding: 6px 10px;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.fit-label.is-safe { background: var(--safe-fg); }
-.fit-label.is-watch { background: #b86a00; }
-
 .fit-num {
   font-size: 16px;
   font-weight: 900;
@@ -679,18 +669,35 @@ body::before {
   line-height: 1.35;
 }
 
+.safety-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 6px 11px 6px 9px;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(60, 30, 10, 0.12);
+}
+
+.safety-pill .ico { width: 15px; height: 15px; stroke-width: 2.2; }
+.safety-pill.tier-best { background: linear-gradient(150deg, #1f9d5c, #0f7a45); }
+.safety-pill.tier-safe { background: linear-gradient(150deg, #3fae74, #22895a); }
+.safety-pill.tier-check { background: linear-gradient(150deg, #f0a020, #d27f00); }
+.safety-pill.tier-look { background: linear-gradient(150deg, #f07a3a, #d4541c); }
+
 .safety {
   margin: 0 0 10px;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #faf6f3;
 }
 
 .safety summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  padding: 10px 34px 10px 12px;
+  display: block;
+  padding: 11px 12px 10px;
   position: relative;
   list-style: none;
   cursor: pointer;
@@ -699,45 +706,85 @@ body::before {
 .safety summary::-webkit-details-marker { display: none; }
 
 .safety summary::after {
-  content: "";
+  content: "자세히";
   position: absolute;
-  right: 14px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid var(--flow-muted);
-  border-bottom: 2px solid var(--flow-muted);
-  transform: translateY(-70%) rotate(45deg);
-}
-
-.safety[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
-.safety summary:focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 2px; border-radius: 12px; }
-
-.safety-head {
-  color: var(--flow-ink);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.safety-head b { font-weight: 900; }
-
-.safety-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.safety-tag {
-  padding: 2px 8px;
-  border-radius: 99px;
+  right: 12px;
+  top: 12px;
+  color: var(--flow-muted);
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.5;
 }
 
-.safety-tag.is-safe { background: var(--safe-bg); color: var(--safe-fg); }
-.safety-tag.is-ok { background: #efeae6; color: #5a504a; }
-.safety-tag.is-watch { background: var(--caution-bg); color: var(--caution-fg); }
+.safety[open] summary::after { content: "접기"; }
+.safety summary:focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 2px; border-radius: 14px; }
+
+.safety-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 44px;
+  margin-bottom: 10px;
+}
+
+.safety-head b {
+  color: var(--flow-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.safety-line {
+  color: var(--flow-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.safety-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.safety-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.safety-badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.safety-badge .ico { width: 20px; height: 20px; stroke-width: 1.9; }
+
+.safety-tile.is-safe .safety-badge { background: var(--safe-bg); color: var(--safe-fg); }
+.safety-tile.is-ok .safety-badge { background: #efeae6; color: #6d645e; }
+.safety-tile.is-watch .safety-badge { background: #ffe2b8; color: #a85a00; box-shadow: 0 0 0 2px #f0a020 inset; }
+
+.safety-name {
+  color: var(--flow-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.safety-state {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.safety-tile.is-safe .safety-state { color: var(--safe-fg); }
+.safety-tile.is-ok .safety-state { color: #8a807a; }
+.safety-tile.is-watch .safety-state { color: #a85a00; }
 
 .safety-list {
   margin: 0;

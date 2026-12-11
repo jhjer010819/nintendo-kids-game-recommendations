@@ -222,6 +222,12 @@ const ICONS = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   corner: '<path d="M15 10 20 15l-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/>',
   alert: '<path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  sword: '<path d="M14.5 4H20v5.5L9 20.5 3.5 15 14.5 4z"/><path d="M6 12l6 6"/><path d="M3 21l2.5-2.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5"/><path d="M12 6.5v11"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',
 };
 
 function icon(name) {
@@ -575,7 +581,8 @@ function cautionNotes(game, answers) {
   }
   const userS = SESSION_RANK[answers.session_shape];
   const gameS = SESSION_RANK[game.session_shape];
-  if (userS != null && gameS != null && gameS > userS) {
+  // An open-ended game already says "끌 시간을 미리 정해 주세요" in 엄마 안심 체크.
+  if (userS != null && gameS != null && gameS > userS && game.session_shape !== "open_ended") {
     notes.push("한 판이 고르신 것보다 길어질 수 있어요. 끌 시간을 미리 정해 주세요.");
   }
   const userR = READING_RANK[answers.reading] ?? 1;
@@ -657,14 +664,43 @@ function cautionHtml(notes) {
 }
 
 const SAFETY_WORD = { safe: "안심", ok: "보통", watch: "주의" };
+const SAFETY_ICON = { violence: "sword", stop: "clock", frustration: "heart", spend: "coin", online: "globe" };
+const SAFETY_SHORT = { violence: "싸움", stop: "끊기", frustration: "실패", spend: "돈", online: "온라인" };
 
-/** 엄마 안심 지수: 주의 then 보통 items in the summary, all five when opened. */
+/** 보통 is normal for most good games, so the tier only counts 주의. */
+function safetyTier(safety) {
+  if (safety.watch >= 2) return { key: "look", label: "같이 봐 주세요" };
+  if (safety.watch === 1) return { key: "check", label: "살짝 체크" };
+  if (safety.safe >= 4) return { key: "best", label: "엄마 완전 안심" };
+  return { key: "safe", label: "엄마 안심" };
+}
+
+const SAFETY_TIP = {
+  violence: "칼·무기 싸움이 있어요",
+  stop: "끌 시간을 미리 정해 주세요",
+  frustration: "막힐 때 옆에서 도와주세요",
+  spend: "결제 비밀번호를 걸어 두세요",
+  online: "온라인 설정을 확인해 주세요",
+};
+
+function safetyLine(safety) {
+  const watch = safety.items.filter((i) => i.level === "watch").map((i) => SAFETY_TIP[i.key]);
+  if (watch.length) return watch.join(" · ");
+  if (safety.safe === safety.total) return "다섯 가지 모두 걱정 없어요";
+  return "크게 걱정할 건 없어요";
+}
+
+/** 엄마 안심 지수: five icon tiles at a glance, a short explanation of each when opened. */
 function safetyHtml(safety) {
-  const order = { watch: 0, ok: 1 };
-  const flagged = safety.items.filter((i) => i.level !== "safe").sort((x, y) => order[x.level] - order[y.level]);
-  const summary = flagged.length
-    ? flagged.map((i) => `<span class="safety-tag is-${i.level}">${escapeHtml(i.short)}</span>`).join("")
-    : `<span class="safety-tag is-safe">싸움·끊기·실패·돈·온라인 모두 안심</span>`;
+  const tiles = safety.items
+    .map(
+      (i) => `<li class="safety-tile is-${i.level}" title="${escapeHtml(`${i.label}: ${i.short}`)}">
+        <span class="safety-badge">${icon(SAFETY_ICON[i.key])}</span>
+        <span class="safety-name">${SAFETY_SHORT[i.key]}</span>
+        <span class="safety-state">${SAFETY_WORD[i.level]}</span>
+      </li>`,
+    )
+    .join("");
   const rows = safety.items
     .map(
       (i) => `<li class="is-${i.level}">
@@ -676,8 +712,8 @@ function safetyHtml(safety) {
   return `
     <details class="safety">
       <summary>
-        <span class="safety-head">${flagged.length ? "확인할 점" : "안심 항목"}</span>
-        <span class="safety-tags">${summary}</span>
+        <span class="safety-head"><b>엄마 안심 체크</b><span class="safety-line">${escapeHtml(safetyLine(safety))}</span></span>
+        <ul class="safety-tiles" aria-label="안심 항목">${tiles}</ul>
       </summary>
       <ul class="safety-list">${rows}</ul>
     </details>`;
@@ -691,10 +727,8 @@ function resultCard(item, index) {
   const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
   const badge = `<span class="rank-pill">${top ? "가장 잘 맞아요" : `${index + 1}위`}</span>`;
   const safety = safetyIndex(game, state.answers);
-  // 보통 is normal for most good games, so the pill only counts 주의.
-  const pill = safety.watch
-    ? `<span class="fit-label is-watch">주의할 점 ${safety.watch}가지</span>`
-    : `<span class="fit-label is-safe">엄마 안심</span>`;
+  const tier = safetyTier(safety);
+  const pill = `<span class="safety-pill tier-${tier.key}">${icon("shield")}${tier.label}</span>`;
   const kind = gameKind(game);
   const kindHtml = kind ? `<p class="kind">${escapeHtml(kind)}</p>` : "";
   return `
