@@ -611,6 +611,16 @@ body::before {
   line-height: 1;
 }
 
+.fit-label.is-safe,
+.fit-label.is-watch {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.fit-label.is-safe { background: var(--safe-fg); }
+.fit-label.is-watch { background: #b86a00; }
+
 .fit-num {
   font-size: 16px;
   font-weight: 900;

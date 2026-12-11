@@ -358,11 +358,20 @@ for (const game of games) {
   assert(["none", "dlc", "ongoing"].includes(game.mom_control.spend), `${game.id} has a spend value`);
   assert(["none", "optional", "core"].includes(game.mom_control.online), `${game.id} has an online value`);
   const index = safetyIndex(game);
+  assert(index.watch === index.items.filter((i) => i.level === "watch").length, `${game.id} counts 주의 items`);
   assert(index.total === 5 && index.safe >= 0 && index.safe <= 5 && index.items.every((i) => i.short && i.detail), `${game.id} safety index is complete`);
 }
 assert(safetyIndex(byId("fall_guys")).items.find((i) => i.key === "online").level === "watch", "Fall Guys is online-first");
 assert(safetyIndex(byId("just_dance_2024")).items.find((i) => i.key === "spend").level === "watch", "Just Dance has a subscription");
 assert(safetyIndex(byId("snipperclips")).items.find((i) => i.key === "spend").level === "safe", "Snipperclips has nothing more to buy");
+{
+  const za = byId("pokemon_legends_za");
+  const stopFor = (session_shape) => safetyIndex(za, { session_shape }).items.find((i) => i.key === "stop").level;
+  assert(stopFor("short_match") === "watch" && stopFor("open_ended") === "ok", "a long game the parent chose is not flagged 주의");
+  const totk = byId("zelda_totk");
+  const fightFor = (violence) => safetyIndex(totk, { violence }).items.find((i) => i.key === "violence").level;
+  assert(fightFor("action") === "ok" && fightFor(undefined) === "watch", "weapons the parent allowed are not flagged 주의");
+}
 {
   const counts = new Set(games.map((game) => safetyIndex(game).safe));
   assert(counts.size >= 4, "the safety index tells games apart");

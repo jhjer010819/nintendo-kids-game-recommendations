@@ -658,9 +658,10 @@ function cautionHtml(notes) {
 
 const SAFETY_WORD = { safe: "안심", ok: "보통", watch: "주의" };
 
-/** 엄마 안심 지수: the items that are not 안심 in the summary, all five when opened. */
+/** 엄마 안심 지수: 주의 then 보통 items in the summary, all five when opened. */
 function safetyHtml(safety) {
-  const flagged = safety.items.filter((i) => i.level !== "safe");
+  const order = { watch: 0, ok: 1 };
+  const flagged = safety.items.filter((i) => i.level !== "safe").sort((x, y) => order[x.level] - order[y.level]);
   const summary = flagged.length
     ? flagged.map((i) => `<span class="safety-tag is-${i.level}">${escapeHtml(i.short)}</span>`).join("")
     : `<span class="safety-tag is-safe">싸움·끊기·실패·돈·온라인 모두 안심</span>`;
@@ -689,8 +690,11 @@ function resultCard(item, index) {
   const href = guideSlugs.has(game.guide_slug) ? withBase(`games/${game.guide_slug}.html`) : "";
   const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
   const badge = `<span class="rank-pill">${top ? "가장 잘 맞아요" : `${index + 1}위`}</span>`;
-  const safety = safetyIndex(game);
-  const pill = `<span class="fit-label" aria-label="엄마 안심 지수 ${safety.total}개 중 ${safety.safe}개 안심"><span class="fit-word">엄마 안심</span><span class="fit-num">${safety.safe}/${safety.total}</span></span>`;
+  const safety = safetyIndex(game, state.answers);
+  // 보통 is normal for most good games, so the pill only counts 주의.
+  const pill = safety.watch
+    ? `<span class="fit-label is-watch">주의할 점 ${safety.watch}가지</span>`
+    : `<span class="fit-label is-safe">엄마 안심</span>`;
   const kind = gameKind(game);
   const kindHtml = kind ? `<p class="kind">${escapeHtml(kind)}</p>` : "";
   return `

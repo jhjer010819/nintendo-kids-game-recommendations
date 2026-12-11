@@ -478,11 +478,28 @@ export const SAFETY_ITEMS = [
   },
 ];
 
-export function safetyIndex(game) {
+/**
+ * With answers, a 주의 the parent already allowed in the wizard (칼·무기 OK,
+ * or "끝없이 이어져도 괜찮아요") is shown as 보통: they chose it, so it is not
+ * a surprise to flag.
+ */
+export function safetyIndex(game, answers) {
+  const allowed = {
+    violence: (VIOLENCE_RANK[answers?.violence] ?? 0) >= VIOLENCE_RANK.action,
+    stop: (SESSION_RANK[answers?.session_shape] ?? 0) >= SESSION_RANK.open_ended,
+  };
   const items = SAFETY_ITEMS.map((item) => {
-    const level = item.level(game);
-    const [short, detail] = item.text[level];
+    const raw = item.level(game);
+    const chosen = raw === "watch" && allowed[item.key];
+    const level = chosen ? "ok" : raw;
+    const [short, base] = item.text[raw];
+    const detail = chosen ? `${base} 고르신 조건 안이에요.` : base;
     return { key: item.key, label: item.label, level, short, detail };
   });
-  return { safe: items.filter((i) => i.level === "safe").length, total: items.length, items };
+  return {
+    safe: items.filter((i) => i.level === "safe").length,
+    watch: items.filter((i) => i.level === "watch").length,
+    total: items.length,
+    items,
+  };
 }
