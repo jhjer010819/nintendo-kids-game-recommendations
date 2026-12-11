@@ -337,7 +337,7 @@ export const TAGS = {
   },
   "리듬 천국 미라클 스타즈": {
     id: "rhythm_heaven", n: "리듬 천국 미라클 스타즈", age: [6, 99], r: 1, c: "쉬움", ff: false, mo: false,
-    ch: [], st: ["music", "sports"], se: "S", v: "strict", co: ["solo", "helper", "party"],
+    ch: [], st: ["music"], se: "S", v: "strict", co: ["solo", "helper", "party"],
     k: "박자에 맞춰 버튼 하나를 누르는 엉뚱한 리듬 미니게임 모음이에요.",
   },
   "Snipperclips Plus: Cut it out, together!": {
@@ -587,7 +587,7 @@ export const TAGS = {
   },
   "태고의 달인 쿵딱! 원더풀 페스티벌": {
     id: "taiko_wonderful_festival", n: "태고의 달인 원더풀 페스티벌", age: [5, 99], r: 0, c: "쉬움", ff: true, mo: false,
-    ch: ["동이"], st: ["music", "sports"], se: "S", v: "strict", co: ["solo", "helper", "party"],
+    ch: ["동이"], st: ["music"], se: "S", v: "strict", co: ["solo", "helper", "party"],
     k: "노래에 맞춰 북을 두드리는 리듬 게임이에요. 쉬운 난이도는 어린아이도 따라 해요.",
     ca: ["더 많은 곡은 유료 이용권이에요."],
   },

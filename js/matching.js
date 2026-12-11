@@ -34,7 +34,7 @@ export const WEIGHTS = {
   coop: 10,
   hardware: 6,
   character: 10,
-  playStyle: 8,
+  playStyle: 16,
 };
 
 /** Reason codes, in the order they are shown when a card has too many. */
@@ -298,8 +298,7 @@ export function softScore(game, a) {
 
   const pickedStyles = asList(a.play_style);
   if (pickedStyles.length) {
-    const styles = game.play_styles || [];
-    const hits = pickedStyles.filter((style) => styles.includes(style)).length;
+    const hits = pickedStyles.filter((style) => styleHit(style, game)).length;
     if (hits > 0) {
       add(WEIGHTS.playStyle, 0.6 + 0.4 * (hits / pickedStyles.length));
       reasons.push("플레이 스타일 일치");
@@ -352,6 +351,24 @@ export const CHARACTER_SETS = {
   "8-10": ["mario", "pokemon", "kirby", "lego_minecraft", "sonic", "animal"],
   "11+": ["mario", "pokemon", "zelda", "lego_minecraft", "sonic", "animal"],
 };
+
+/**
+ * Play-style choices in the wizard. Each key matches any of its tags in a
+ * game's `play_styles`, so close tastes share one chip (꾸미기 + 만들기).
+ */
+export const STYLE_GROUPS = {
+  adventure: { label: "모험·탐험", short: "모험", tags: ["adventure"], hint: "앞으로 나아가며 새 곳을 탐험하는 게임을 더 봐요." },
+  puzzle: { label: "퍼즐·두뇌", short: "퍼즐", tags: ["puzzle"], hint: "길을 찾고 수수께끼를 푸는 게임을 더 봐요." },
+  sports: { label: "대결·파티", short: "대결·파티", tags: ["sports"], hint: "스포츠나 미니게임으로 짧게 겨루는 게임을 더 봐요." },
+  racing: { label: "레이싱", short: "레이싱", tags: ["racing"], hint: "카트나 탈것을 타고 달리는 게임을 더 봐요." },
+  decorating: { label: "만들기·꾸미기", short: "만들기·꾸미기", tags: ["decorating", "creative"], hint: "집·섬을 꾸미거나 블록으로 만드는 게임을 더 봐요." },
+  body: { label: "몸으로·리듬", short: "몸으로·리듬", tags: ["body", "music"], hint: "춤추고 북 치고 몸을 움직이는 게임을 더 봐요." },
+};
+
+export function styleHit(styleKey, game) {
+  const tags = STYLE_GROUPS[styleKey]?.tags || [styleKey];
+  return (game.play_styles || []).some((tag) => tags.includes(tag));
+}
 
 export function characterOptionsFor(ageKey) {
   return CHARACTER_SETS[ageKey] || CHARACTER_SETS["5-7"];

@@ -2,6 +2,8 @@ import {
   matchGames,
   isAboveAgeBand,
   characterOptionsFor,
+  STYLE_GROUPS,
+  styleHit,
   CHARACTER_GROUPS,
   READING_RANK,
   SESSION_RANK,
@@ -142,15 +144,16 @@ const WIZARD = [
       },
       {
         id: "play_style",
-        title: "플레이 스타일",
+        title: "좋아하는 놀이",
         missing: "플레이 스타일",
         multi: true,
         options: [
-          { value: "decorating", label: "꾸미기", summary: "꾸미기", hint: "섬·집을 가꾸고 모으는 게임을 우선해요." },
-          { value: "adventure", label: "모험", summary: "모험", hint: "앞으로 탐험하며 진행하는 게임을 우선해요." },
-          { value: "sports", label: "스포츠·대결", summary: "스포츠", hint: "짧은 한 판으로 겨루는 게임을 우선해요." },
-          { value: "puzzle", label: "퍼즐", summary: "퍼즐", hint: "길을 찾고 수수께끼를 푸는 게임을 우선해요." },
-          { value: "body", label: "몸으로 놀기", summary: "몸으로 놀기", hint: "조이콘이나 링을 움직여 몸으로 하는 게임을 우선해요." },
+          ...Object.entries(STYLE_GROUPS).map(([value, group]) => ({
+            value,
+            label: group.label,
+            summary: group.short,
+            hint: group.hint,
+          })),
         ],
       },
     ],
@@ -616,17 +619,10 @@ function parentReason(reason, game, answers) {
     return "조작이 맞아요";
   }
   if (reason === "플레이 스타일 일치") {
-    const names = {
-      decorating: "꾸미기",
-      adventure: "모험",
-      sports: "스포츠",
-      puzzle: "퍼즐",
-      body: "몸으로 놀기",
-    };
     const picked = Array.isArray(answers.play_style) ? answers.play_style : [];
     const hits = picked
-      .filter((style) => (game.play_styles || []).includes(style))
-      .map((style) => names[style])
+      .filter((style) => styleHit(style, game))
+      .map((style) => STYLE_GROUPS[style]?.short)
       .filter(Boolean);
     return hits.length ? `${hits.join("·")} 놀이가 맞아요` : "놀이 방식이 맞아요";
   }

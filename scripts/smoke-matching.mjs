@@ -11,6 +11,8 @@ import {
   CHARACTER_GROUPS,
   CHARACTER_SETS,
   MAX_RESULTS,
+  STYLE_GROUPS,
+  styleHit,
   MAX_REASONS,
   MIN_MATCH_PCT,
 } from "../js/matching.js";
@@ -318,6 +320,24 @@ const lite = { ...base, hardware: "lite", violence: "strict", characters: ["anim
 assert(!matchGames([{ ...byId("animal_crossing"), lite_ok: false }], lite).length, "pinning never bypasses hardware filters");
 assert(!pickedChar(byId("sonic_superstars"), "mario"), "마리오 does not pick Sonic");
 assert(!pickedChar(byId("lego_worlds"), "sonic"), "소닉 does not pick LEGO");
+
+// --- Play-style choices ----------------------------------------------------
+assert(Object.keys(STYLE_GROUPS).length === 6, "six play-style choices");
+for (const [key, group] of Object.entries(STYLE_GROUPS)) {
+  assert(Boolean(group.label && group.short && group.hint), `${key} has label, short and hint`);
+  for (const age of Object.keys(CHARACTER_SETS)) {
+    const [lo, hi] = ageRange(age);
+    const fits = games.filter((game) => game.min_age <= hi + 1 && game.max_age >= lo && styleHit(key, game));
+    assert(fits.length >= 3, `${age} ${key} has ${fits.length} titles for that age`);
+  }
+}
+assert(styleHit("decorating", byId("townscaper")) && styleHit("decorating", byId("minecraft")), "만들기·꾸미기 covers creative titles");
+assert(styleHit("body", byId("taiko_wonderful_festival")), "몸으로·리듬 covers music titles");
+assert(styleHit("racing", byId("mario_kart8")) && !styleHit("racing", byId("mario_party_jamboree")), "레이싱 picks karts only");
+{
+  const picks = { ...base, age: "8-10", violence: "cartoon", session_shape: "short_match", characters: [], play_style: ["racing"] };
+  assert(styleHit("racing", matchGames(games, picks)[0].game), "a picked style leads the results");
+}
 
 // --- Catalog fields ------------------------------------------------------
 for (const game of games) {

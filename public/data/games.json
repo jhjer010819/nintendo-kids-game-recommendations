@@ -1594,7 +1594,7 @@
     "korean": true,
     "rating": "전체 이용가",
     "characters": [],
-    "play_styles": ["music", "sports"],
+    "play_styles": ["music"],
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
@@ -2936,7 +2936,7 @@
     "korean": true,
     "rating": "전체 이용가",
     "characters": ["동이"],
-    "play_styles": ["music", "sports"],
+    "play_styles": ["music"],
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",

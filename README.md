@@ -98,7 +98,7 @@ npm test
 | `rating` | 국내 심의 등급 |
 | `popular` | 유명작(A) 여부. 점수가 같을 때 앞에 둠 |
 | `characters` | 매칭용 캐릭터 이름 |
-| `play_styles` | `decorating` · `adventure` · `sports` · `puzzle` · `body` (+ 아직 위저드에 없는 `music` · `creative` · `racing`) |
+| `play_styles` | `adventure` · `puzzle` · `sports` · `racing` · `decorating` · `creative` · `body` · `music` (위저드 선택지 6개와의 대응은 `docs/game-pool/RUBRIC.md`) |
 | `session_shape` | `short_match` 짧은 판 · `stage` 스테이지 · `open_ended` 자유 진행 |
 | `mom_control.violence_level` | `strict` 싸움 없음 · `cartoon` 통통 튕김 · `action` 칼·무기 |
 | `mom_control.coop_types` | `solo` · `helper` (부모가 2P로 도움) · `party` (3~4명 한 화면) |
@@ -124,7 +124,7 @@ npm test
 
 1. 나이 / 글 읽기 / 조작 / 잘 안 풀릴 때
 2. 싸움·폭력 연출 / 게임 끝맺음 / 같이 하기(복수) / 보유 기기
-3. 캐릭터(복수, `없음`은 다른 캐릭터와 함께 고를 수 없고 빈 선택과 같은 중립 점수) / 플레이 스타일(복수)
+3. 캐릭터(복수, `없음`은 다른 캐릭터와 함께 고를 수 없고 빈 선택과 같은 중립 점수) / 좋아하는 놀이(복수, 6개: 모험·탐험, 퍼즐·두뇌, 대결·파티, 레이싱, 만들기·꾸미기, 몸으로·리듬)
 
 ### 캐릭터 선택지
 
