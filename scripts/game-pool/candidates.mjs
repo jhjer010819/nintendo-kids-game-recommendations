@@ -2,10 +2,14 @@
  * Game pool candidates (step 2a).
  *
  * tier  A = famous titles first, B = titles added to fill coverage gaps,
- *       H = held for a decision (famous but online-only, 12+ action, etc.).
  * title = exact Korean catalog title of the base entry (Switch 1 when it exists).
  * merge = other catalog entries folded into this one (Switch 2 Edition = same game).
  * note  = why it is in, or what to check.
+ *
+ * Left out on purpose (decided 2026-12): Fortnite, TETRIS 99, Disney Speedstorm,
+ * Drag x Drive (online-only or pay-to-play), Hogwarts Legacy, Metroid Dread,
+ * Epic Mickey: Rebrushed (12+ combat or tension), Cuphead (very hard),
+ * Mario Kart Live (needs the kart kit).
  *
  * Run `node scripts/game-pool/build-pool.mjs` to check every entry against the Korean
  * catalog (rating, language, eShop sale status) and write docs/game-pool/.
@@ -125,6 +129,7 @@ export const CANDIDATES = [
   { tier: "A", group: "서드파티", title: "Fitness Boxing 3: Your Personal Trainer" },
   { tier: "A", group: "서드파티", title: "데이브 더 다이버 (DAVE THE DIVER)", note: "12세" },
   { tier: "A", group: "서드파티", title: "옛날 옛적에 괴혼" },
+  { tier: "A", group: "서드파티", title: "Fall Guys", note: "온라인 전용·무료(게임 내 구매 있음). 아이들 인지도 높아 포함" },
   // ── A · Kids IP (Korean parents search these) ────────────────────────
   { tier: "A", group: "키즈 IP", title: "뽀로로 대운동회 (Pororo Sports Day)" },
   { tier: "A", group: "키즈 IP", title: "블루이: 비디오 게임" },
@@ -164,15 +169,4 @@ export const CANDIDATES = [
   { tier: "B", group: "빈칸: 짧은 판·파티", title: "UNO" },
   { tier: "B", group: "빈칸: 짧은 판·파티", title: "PAC-MAN MUSEUM+" },
 
-  // ── H · Held: famous, but needs a decision ────────────────────────────
-  { tier: "H", group: "보류", title: "Fall Guys", note: "아이들 인지도 높음. 온라인 전용·무료+과금" },
-  { tier: "H", group: "보류", title: "Fortnite", note: "12세. 온라인 전용·과금, 총기 전투" },
-  { tier: "H", group: "보류", title: "TETRIS® 99", note: "온라인 전용(유료 온라인 가입 필요)" },
-  { tier: "H", group: "보류", title: "디즈니 스피드스톰 -- 스탠다드 파운더스 팩", note: "온라인 중심 레이싱, 과금" },
-  { tier: "H", group: "보류", title: "호그와트 레거시 Hogwarts Legacy", note: "12세. 마법 전투 비중 큼, 초등 고학년 이상" },
-  { tier: "H", group: "보류", title: "메트로이드 드레드", note: "12세. 닌텐도 유명작이지만 어렵고 긴장감 큼" },
-  { tier: "H", group: "보류", title: "Cuphead", note: "전체 이용가지만 매우 어려움" },
-  { tier: "H", group: "보류", title: "마리오 카트 라이브: 홈 서킷", note: "실물 카트 키트 필요" },
-  { tier: "H", group: "보류", title: "Drag x Drive", note: "S2. 온라인 중심, 마우스 조작" },
-  { tier: "H", group: "보류", title: "Disney Epic Mickey: Rebrushed", note: "12세. S2" },
 ];

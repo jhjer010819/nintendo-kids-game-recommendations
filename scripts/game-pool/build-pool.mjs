@@ -127,7 +127,7 @@ const md = `# 게임 풀 후보 (2단계)
 1. **한국 샵에서 지금 살 수 있음** — 한국 eShop 판매 상태가 \`onsale\`인 것만 통과. eShop ID가 안 붙은 닌텐도 공식 페이지(포켓몬 스칼렛·바이올렛 등)는 출시됐고 패키지·다운로드 판매가 표기돼 있으면 통과
 2. **국내 심의 전체이용가 또는 12세이용가**
 3. **한국어 미지원도 포함** — 표의 한국어 칸으로 표시만 하고, 추천 로직의 글 읽기 판단에 씀
-4. **순서**: A(유명작)로 먼저 채우고, B(빈칸 채우기: 유아·싸움 없음·퍼즐·몸으로 놀기·짧은 판)로 보충. H는 유명하지만 결정이 필요한 보류
+4. **순서**: A(유명작)로 먼저 채우고, B(빈칸 채우기: 유아·싸움 없음·퍼즐·몸으로 놀기·짧은 판)로 보충
 5. **판 정리**: Switch 2 Edition처럼 같은 게임의 업그레이드는 한 항목으로 합침(기기 칸 \`S1 + S2판\`). 후속작·리메이크처럼 내용이 다르면 따로
 
 ## 요약
@@ -136,10 +136,9 @@ const md = `# 게임 풀 후보 (2단계)
 |---|---|---|
 | A 유명작 | ${count((p) => p.tier === "A")} | ${count((p) => p.tier === "A" && p.pass)} |
 | B 빈칸 채우기 | ${count((p) => p.tier === "B")} | ${count((p) => p.tier === "B" && p.pass)} |
-| H 보류 | ${count((p) => p.tier === "H")} | ${count((p) => p.tier === "H" && p.pass)} |
-| **A+B 통과** | | **${pass.filter((p) => p.tier !== "H").length}** |
+| **통과 합계** | ${pool.length} | **${pass.length}** |
 
-한국어 미지원(또는 미표기): ${pass.filter((p) => p.korean !== true && p.tier !== "H").map((p) => p.title).join(", ") || "없음"}
+한국어 미지원(또는 미표기): ${pass.filter((p) => p.korean !== true).map((p) => p.title).join(", ") || "없음"}
 
 ## 기준에 걸린 후보
 
@@ -153,15 +152,19 @@ ${table(pool.filter((p) => p.tier === "A" && p.pass))}
 
 ${table(pool.filter((p) => p.tier === "B" && p.pass))}
 
-## H · 보류 (결정 필요)
-
-${table(pool.filter((p) => p.tier === "H"))}
-
 ## 한국 샵에 없어서 뺀 유명작
 
 오버쿡드 2 단품(합본 All You Can Eat로 대체), 레고 스타워즈 스카이워커 사가, 크래시·스파이로, 레이맨, 핫휠, 파티 애니멀즈, 디즈니 드림라이트 밸리, A Short Hike, 스밋코구라시.
 국내 등급 15세라 뺀 것: 스타듀 밸리, 어몽 어스, 셀레스테.
+
+## 검토 후 뺀 것
+
+- 온라인 전용·과금: 포트나이트, 테트리스 99, 디즈니 스피드스톰, Drag x Drive (폴 가이즈는 인지도 때문에 주의 문구를 붙여 포함)
+- 12세 전투·긴장감: 호그와트 레거시, 메트로이드 드레드, 디즈니 에픽 미키 리브러시드
+- 너무 어려움: 컵헤드
+- 별도 장비 필요: 마리오 카트 라이브 홈 서킷
+- 마리오 계열 25개는 유지. 데이터를 채운 뒤 시뮬레이션으로 쏠림을 보고 다시 판단
 `;
 writeFileSync(join(outDir, "README.md"), md);
-console.log(`candidates ${pool.length}, pass ${pass.length} (A ${count((p) => p.tier === "A" && p.pass)}, B ${count((p) => p.tier === "B" && p.pass)}, H ${count((p) => p.tier === "H" && p.pass)})`);
+console.log(`candidates ${pool.length}, pass ${pass.length} (A ${count((p) => p.tier === "A" && p.pass)}, B ${count((p) => p.tier === "B" && p.pass)})`);
 for (const p of pool.filter((x) => !x.pass)) console.log("  FAIL", p.tier, p.title, p.issues.join("; "));

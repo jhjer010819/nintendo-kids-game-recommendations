@@ -2426,6 +2426,28 @@
     },
     {
       "tier": "A",
+      "group": "서드파티",
+      "title": "Fall Guys",
+      "publisher": "Epic Games",
+      "release": "2022-06-21",
+      "rating": "전체 이용가",
+      "korean": true,
+      "platforms": [
+        "switch1"
+      ],
+      "switch1": true,
+      "switch2_native": false,
+      "on_sale": true,
+      "price_krw": null,
+      "nsuids": [
+        "70010000053250"
+      ],
+      "note": "온라인 전용·무료(게임 내 구매 있음). 아이들 인지도 높아 포함",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "tier": "A",
       "group": "키즈 IP",
       "title": "뽀로로 대운동회 (Pororo Sports Day)",
       "publisher": "Gravity",
@@ -3201,228 +3223,6 @@
         "70010000041621"
       ],
       "note": "",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "Fall Guys",
-      "publisher": "Epic Games",
-      "release": "2022-06-21",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": null,
-      "nsuids": [
-        "70010000053250"
-      ],
-      "note": "아이들 인지도 높음. 온라인 전용·무료+과금",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "Fortnite",
-      "publisher": "Epic Games",
-      "release": "2019-12-17",
-      "rating": "12세이용가",
-      "korean": true,
-      "platforms": [
-        "switch2",
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": null,
-      "nsuids": [
-        "70010000096857",
-        "70010000010191"
-      ],
-      "note": "12세. 온라인 전용·과금, 총기 전투",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "TETRIS® 99",
-      "publisher": "한국닌텐도",
-      "release": "2019-04-23",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": null,
-      "nsuids": [
-        "70010000019842"
-      ],
-      "note": "온라인 전용(유료 온라인 가입 필요)",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "디즈니 스피드스톰 -- 스탠다드 파운더스 팩",
-      "publisher": "Gameloft",
-      "release": "2023-04-18",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": null,
-      "nsuids": [
-        "70010000038415"
-      ],
-      "note": "온라인 중심 레이싱, 과금",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "호그와트 레거시 Hogwarts Legacy",
-      "publisher": "WB Games",
-      "release": "2023-11-14",
-      "rating": "12세이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": 79800,
-      "nsuids": [
-        "70010000062279"
-      ],
-      "note": "12세. 마법 전투 비중 큼, 초등 고학년 이상",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "메트로이드 드레드",
-      "publisher": "한국닌텐도",
-      "release": "2021-10-08",
-      "rating": "12세이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": 64800,
-      "nsuids": [
-        "70010000042926"
-      ],
-      "note": "12세. 닌텐도 유명작이지만 어렵고 긴장감 큼",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "Cuphead",
-      "publisher": "STUDIOMDHRENTERTAINMENT",
-      "release": "2020-01-23",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": 22800,
-      "nsuids": [
-        "70010000027798"
-      ],
-      "note": "전체 이용가지만 매우 어려움",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "마리오 카트 라이브: 홈 서킷",
-      "publisher": "한국닌텐도",
-      "release": "2020-12-17",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": null,
-      "nsuids": [
-        "70010000012351"
-      ],
-      "note": "실물 카트 키트 필요",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "Drag x Drive",
-      "publisher": "한국닌텐도",
-      "release": "2025-08-14",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch2"
-      ],
-      "switch1": false,
-      "switch2_native": true,
-      "on_sale": true,
-      "price_krw": 19800,
-      "nsuids": [
-        "70010000099953"
-      ],
-      "note": "S2. 온라인 중심, 마우스 조작",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "H",
-      "group": "보류",
-      "title": "Disney Epic Mickey: Rebrushed",
-      "publisher": "THQ Nordic",
-      "release": "2026-10-06",
-      "rating": "12세이용가",
-      "korean": true,
-      "platforms": [
-        "switch2"
-      ],
-      "switch1": false,
-      "switch2_native": true,
-      "on_sale": true,
-      "price_krw": 45400,
-      "nsuids": [
-        "70010000126389"
-      ],
-      "note": "12세. S2",
       "pass": true,
       "issues": []
     }
