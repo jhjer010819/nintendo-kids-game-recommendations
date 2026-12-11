@@ -22,6 +22,13 @@
       "coop_support": "2인 가능 (부모 어시스트 가능)",
       "coop_types": ["helper", "solo"]
     },
+    "kind": "동그란 커비가 길을 삼키며 앞으로 가는 모험이에요. 떨어져도 그 자리에서 다시 시작돼요.",
+    "cautions": [
+      {
+        "text": "둘이 할 때 둘째는 커비가 아니라 다른 캐릭터로 해요."
+      }
+    ],
+    "guide_slug": "kirby-discovery",
     "summary": "입문용 플랫포머. 조작이 쉽고 실패해도 부담이 적어 어린 아이에게 추천합니다.",
     "badge": "입문 추천",
     "image_emoji": "⭐"
@@ -49,6 +56,9 @@
       "coop_support": "최대 4인 파티 플레이",
       "coop_types": ["party", "helper", "solo"]
     },
+    "kind": "마리오가 옆으로 뛰어가는 모험이에요. 꽃의 힘으로 길이 갑자기 바뀌어요.",
+    "cautions": [],
+    "guide_slug": "mario-wonder",
     "summary": "가족 파티에 좋은 마리오 플랫포머. 원더 꽃으로 스테이지가 예측 불가능하게 변합니다.",
     "badge": "가족 파티",
     "image_emoji": "🍄"
@@ -76,6 +86,9 @@
       "coop_support": "섬 방문·로컬 동반 가능",
       "coop_types": ["helper", "solo", "party"]
     },
+    "kind": "싸우지 않고, 섬을 가꾸고 주민을 만나는 생활 놀이예요.",
+    "cautions": [],
+    "guide_slug": "animal-crossing",
     "summary": "섬을 꾸미고 주민과 교류하는 힐링 생활 게임. 폭력 요소가 없어 안심입니다.",
     "badge": "힐링",
     "image_emoji": "🏝️"
@@ -103,6 +116,13 @@
       "coop_support": "온라인 멀티·교환 중심",
       "coop_types": ["solo", "party"]
     },
+    "kind": "넓은 길을 다니며 포켓몬을 만나고 모으는 모험이에요.",
+    "cautions": [
+      {
+        "text": "저장은 메뉴에서 직접 해요. 처음에는 부모가 같이 봐 주세요."
+      }
+    ],
+    "guide_slug": "pokemon-scarlet",
     "summary": "오픈월드에서 포켓몬을 수집·육성하는 RPG. 읽기와 메뉴 조작이 어느 정도 필요합니다.",
     "badge": "수집·탐험",
     "image_emoji": "⚡"
@@ -130,6 +150,16 @@
       "coop_support": "최대 4인 로컬 레이스",
       "coop_types": ["party", "solo", "helper"]
     },
+    "kind": "가족과 짧게 한 판씩 달리는 카트 놀이예요.",
+    "cautions": [
+      {
+        "text": "커브가 어려우면 일시정지 메뉴에서 스마트 스티어링을 켜 주세요.",
+        "when": {
+          "control": ["beginner", "average"]
+        }
+      }
+    ],
+    "guide_slug": "mario-kart-8",
     "summary": "짧은 레이스로 바로 즐길 수 있는 가족 레이싱. 조작 보조로 초보도 따라가기 쉽습니다.",
     "badge": "파티 필수",
     "image_emoji": "🏎️"
@@ -157,6 +187,9 @@
       "coop_support": "가족 대결·협력 스포츠",
       "coop_types": ["party", "helper", "solo"]
     },
+    "kind": "조이콘을 움직여 볼링이나 테니스처럼 짧게 하는 스포츠예요.",
+    "cautions": [],
+    "guide_slug": "nintendo-switch-sports",
     "summary": "조이콘 모션으로 즐기는 스포츠 모음. Lite에서는 모션 플레이가 제한됩니다.",
     "badge": "몸 움직이기",
     "image_emoji": "🏐"
@@ -184,6 +217,9 @@
       "coop_support": "기본 1인 플레이",
       "coop_types": ["solo"]
     },
+    "kind": "퍼즐을 풀고 길을 찾는 탐험이에요.",
+    "cautions": [],
+    "guide_slug": "zelda-echoes",
     "summary": "퍼즐·탐험 중심의 젤다. 읽기와 퍼즐 풀이가 필요한 초등 고학년 이상에 적합합니다.",
     "badge": "퍼즐 탐험",
     "image_emoji": "🗡️"
@@ -211,6 +247,13 @@
       "coop_support": "온라인 팀전 중심",
       "coop_types": ["party", "solo"]
     },
+    "kind": "잉크로 바닥을 칠해 영역을 넓히는 팀 놀이예요.",
+    "cautions": [
+      {
+        "text": "온라인으로 겨루면 승부 때문에 기분이 오르내릴 수 있어요."
+      }
+    ],
+    "guide_slug": "splatoon-3",
     "summary": "잉크로 영역을 칠하는 팀 슈터. 조작 난이도와 온라인 매치 스트레스가 있는 편입니다.",
     "badge": "팀 대결",
     "image_emoji": "🎨"
@@ -238,6 +281,9 @@
       "coop_support": "로컬 협력·대결",
       "coop_types": ["helper", "party", "solo"]
     },
+    "kind": "커비끼리 짧게 한 판씩 붙어 노는 놀이예요. 맞으면 통통 튀어요.",
+    "cautions": [],
+    "guide_slug": "kirby-fighters-2",
     "summary": "짧은 라운드의 커비 격투. 부모와 함께하기 좋은 라이트한 대결 게임입니다.",
     "badge": "짧은 한 판",
     "image_emoji": "🥊"
@@ -265,6 +311,12 @@
       "coop_support": "2인 동반 모험",
       "coop_types": ["helper", "solo"]
     },
+    "kind": "공을 던져 포켓몬을 만나고 같이 길을 가는 놀이예요.",
+    "cautions": [
+      {
+        "text": "공을 던지는 동작은 처음에 부모가 한 번 보여 주세요."
+      }
+    ],
     "summary": "모션으로 포켓몬을 잡는 입문용 포켓몬. Lite에서는 조이콘 모션이 제한됩니다.",
     "badge": "포켓몬 입문",
     "image_emoji": "🐱"
@@ -292,6 +344,9 @@
       "coop_support": "2인 협력 (요시 동반)",
       "coop_types": ["helper", "solo"]
     },
+    "kind": "요시가 알을 던지며 천천히 나아가는 모험이에요. 날개로 떠 있을 수도 있어요.",
+    "cautions": [],
+    "guide_slug": "yoshi-crafted-world",
     "summary": "수공예 감성의 귀여운 플랫포머. 난이도 조절이 가능해 어린 아이에게 적합합니다.",
     "badge": "귀여움 만점",
     "image_emoji": "🥚"
@@ -319,6 +374,8 @@
       "coop_support": "기본 1인 (운동)",
       "coop_types": ["solo"]
     },
+    "kind": "링을 밀고 당기며 몸을 움직이는 운동 모험이에요.",
+    "cautions": [],
     "summary": "링콘으로 운동하며 모험하는 피트니스 RPG. Switch OLED/본체가 필요하며 Lite·Switch 2 전용은 아닙니다.",
     "badge": "운동+",
     "image_emoji": "💪"
@@ -346,6 +403,15 @@
       "coop_support": "최대 4인 로컬 레이스",
       "coop_types": ["party", "solo", "helper"]
     },
+    "kind": "스위치 2에서 짧게 한 판씩 달리는 카트 놀이예요.",
+    "cautions": [
+      {
+        "text": "자동 가속과 핸들 보조를 켜면 코스를 끝까지 달리기 쉬워요.",
+        "when": {
+          "control": ["beginner", "average"]
+        }
+      }
+    ],
     "summary": "스위치 2 전용 레이스. 한 판은 짧고, 자동 가속·핸들 보조가 있어요. 코스를 자유롭게 달리는 모드도 있습니다.",
     "badge": "스위치 2",
     "image_emoji": "🏁"
@@ -373,6 +439,12 @@
       "coop_support": "2인 도움 플레이",
       "coop_types": ["solo", "helper"]
     },
+    "kind": "스위치 2에서 주먹으로 길을 내며 탐험하는 놀이예요. 부모가 옆에서 도와줄 수 있어요.",
+    "cautions": [
+      {
+        "text": "게임 안에서 돈을 쓰는 항목이 있어요."
+      }
+    ],
     "summary": "스위치 2 전용 3D 탐험. 주먹으로 길을 내며, 부모가 2인으로 도와줄 수 있어요. 인게임 결제가 있습니다.",
     "badge": "스위치 2",
     "image_emoji": "🍌"

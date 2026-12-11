@@ -1,6 +1,14 @@
 /**
  * Nintendo-for-kids match scoring.
- * Returns up to 5 ranked results with matchPct; hard filters drop incompatible titles.
+ *
+ * 1. Hard filters drop titles the family cannot or should not play
+ *    (hardware, violence ceiling, age, reading).
+ * 2. Soft scoring adds weighted credit per question. A mismatch earns 0,
+ *    so matchPct spreads out instead of clustering near 90%.
+ *    Questions that cannot tell survivors apart for this family
+ *    (violence after the ceiling, hardware other than Switch 2, no character
+ *    preference) add nothing to score or max, so they don't inflate matchPct.
+ * 3. Up to MAX_RESULTS titles at or above MIN_MATCH_PCT, best first.
  */
 
 export const READING_RANK = { none: 0, basic: 1, fluent: 2, parent: 2 };
@@ -9,18 +17,50 @@ export const CONTROL_GAME = { 쉬움: 0, 보통: 1, 어려움: 2 };
 export const VIOLENCE_RANK = { strict: 0, cartoon: 1, action: 2 };
 export const SESSION_RANK = { short_match: 0, stage: 1, open_ended: 2 };
 
-const WEIGHTS = {
+export const MIN_MATCH_PCT = 40;
+export const MAX_RESULTS = 5;
+export const MAX_REASONS = 3;
+
+/** A title one year above the child's age band stays, with a caution. */
+export const AGE_GRACE_YEARS = 1;
+
+export const WEIGHTS = {
   age: 18,
   reading: 12,
   control: 12,
   frustration: 10,
-  violence: 14,
   session: 8,
   coop: 10,
-  hardware: 10,
+  hardware: 6,
   character: 10,
   playStyle: 8,
 };
+
+/** Reason codes, in the order they are shown when a card has too many. */
+export const REASON_ORDER = [
+  "선호 캐릭터",
+  "플레이 스타일 일치",
+  "실패해도 바로 이어짐",
+  "끝맺음 맞음",
+  "함께 하기 맞음",
+  "스위치 2 전용",
+  "연령 적합",
+  "조작 난이도 적합",
+  "부모가 읽어 주면 진행",
+  "읽기 수준 OK",
+  "허용한 연출보다 순한 편",
+];
+
+const AGE_BANDS = {
+  "3-4": [3, 4],
+  "5-7": [5, 7],
+  "8-10": [8, 10],
+  "11+": [11, 99],
+};
+
+export function ageRange(ageKey) {
+  return AGE_BANDS[ageKey] ?? [5, 10];
+}
 
 function asList(value) {
   if (Array.isArray(value)) return value.filter(Boolean);
@@ -28,68 +68,52 @@ function asList(value) {
   return [];
 }
 
-function ageMid(ageKey) {
-  const map = {
-    "3-4": 3.5,
-    "5-7": 6,
-    "8-10": 9,
-    "11+": 12,
-  };
-  return map[ageKey] ?? 7;
+/** Built for Switch 2: an exclusive, or flagged with switch_2_native. */
+export function isSwitch2Native(game) {
+  if (game.switch_2_native != null) return Boolean(game.switch_2_native);
+  return game.switch_1_supported === false && game.switch_2_supported !== false;
 }
 
-function ageRange(ageKey) {
-  const map = {
-    "3-4": [3, 4],
-    "5-7": [5, 7],
-    "8-10": [8, 10],
-    "11+": [11, 99],
-  };
-  return map[ageKey] ?? [5, 10];
+/** The game's minimum age is above the child's age band. */
+export function isAboveAgeBand(game, answers) {
+  const [, hi] = ageRange(answers.age);
+  return (game.min_age ?? 0) > hi;
 }
 
-/**
- * Hard filters: hardware incompatibilities and violence ceiling.
- * Soft scoring for preference fit.
- */
 export function matchGames(games, answers) {
   const scored = [];
 
   for (const game of games) {
-    const hard = hardFilter(game, answers);
-    if (!hard.ok) continue;
+    if (!hardFilter(game, answers).ok) continue;
 
-    const { score, max, reasons } = softScore(game, answers);
-    const matchPct = Math.min(100, Math.round((score / max) * 100));
-    if (matchPct < 35) continue;
+    const { score, max, reasons, tiebreak } = softScore(game, answers);
+    const matchPct = max > 0 ? Math.min(100, Math.round((score / max) * 100)) : 0;
+    if (matchPct < MIN_MATCH_PCT) continue;
 
-    scored.push({
-      game,
-      matchPct,
-      score,
-      reasons,
-    });
+    scored.push({ game, matchPct, score, max, tiebreak, reasons: pickReasons(reasons) });
   }
 
-  scored.sort((a, b) => b.matchPct - a.matchPct || b.score - a.score);
-  return scored.slice(0, 5);
+  scored.sort(
+    (a, b) =>
+      b.matchPct - a.matchPct ||
+      b.score / b.max - a.score / a.max ||
+      b.tiebreak - a.tiebreak,
+  );
+  return scored.slice(0, MAX_RESULTS);
 }
 
-function hardFilter(game, a) {
+export function hardFilter(game, a) {
   if (a.hardware === "lite") {
-    if (game.requires_motion || game.lite_ok === false) {
-      return { ok: false, reason: "lite" };
-    }
+    if (game.requires_motion || game.lite_ok === false) return { ok: false, reason: "lite" };
   }
   // Switch 1 cannot run Switch 2 exclusives.
   if (a.hardware === "switch1") {
     if (game.switch_1_supported === false) return { ok: false, reason: "switch1" };
   }
   if (a.hardware === "switch2") {
+    // Switch 2 plays its own titles and backward-compatible Switch 1 titles.
     const onSwitch2 = game.switch_2_supported !== false;
     const onSwitch1 = game.switch_1_supported !== false;
-    // Native Switch 2 and backward-compatible Switch 1 titles stay.
-    // Only titles that support neither are dropped.
     if (!onSwitch2 && !onSwitch1) return { ok: false, reason: "switch2" };
   }
 
@@ -98,9 +122,9 @@ function hardFilter(game, a) {
   if (gameV > userV) return { ok: false, reason: "violence" };
 
   const [, hi] = ageRange(a.age);
-  if (game.min_age > hi + 2) return { ok: false, reason: "age" };
+  if ((game.min_age ?? 0) > hi + AGE_GRACE_YEARS) return { ok: false, reason: "age" };
 
-  // "글자 몰라요" (0) still drops a game two steps above (Animal Crossing is 2).
+  // "글자 몰라요" (0) drops a game two steps above (Animal Crossing is 2).
   // "부모가 읽어줘요" ranks as fluent so an adult reading aloud keeps those games.
   const userR = READING_RANK[a.reading] ?? 1;
   if ((game.reading_level ?? 0) - userR >= 2) return { ok: false, reason: "reading" };
@@ -108,156 +132,138 @@ function hardFilter(game, a) {
   return { ok: true };
 }
 
-function softScore(game, a) {
+export function softScore(game, a) {
   let score = 0;
   let max = 0;
+  let tiebreak = 0;
   const reasons = [];
+  const add = (weight, fraction) => {
+    max += weight;
+    score += weight * fraction;
+  };
 
-  max += WEIGHTS.age;
-  const mid = ageMid(a.age);
+  // Age: full credit when the whole band is old enough; partial when only
+  // the older end is; a little when the title is inside the grace year;
+  // reduced when the title is aimed at children younger than the band.
   const [lo, hi] = ageRange(a.age);
-  if (mid >= game.min_age && mid <= (game.max_age ?? 99)) {
-    score += WEIGHTS.age;
+  const minAge = game.min_age ?? 0;
+  const maxAge = game.max_age ?? 99;
+  if (minAge <= lo && maxAge >= lo) {
+    add(WEIGHTS.age, maxAge >= Math.min(hi, lo + 2) ? 1 : 0.7);
     reasons.push("연령 적합");
-  } else if (hi >= game.min_age && lo <= (game.max_age ?? 99)) {
-    score += WEIGHTS.age * 0.6;
+  } else if (minAge <= lo) {
+    add(WEIGHTS.age, 0.4); // made for younger children
+  } else if (minAge <= hi) {
+    add(WEIGHTS.age, 0.6);
   } else {
-    score += WEIGHTS.age * 0.2;
+    add(WEIGHTS.age, 0.15);
   }
 
-  max += WEIGHTS.reading;
   const userR = READING_RANK[a.reading] ?? 1;
   const need = game.reading_level ?? 0;
-  const rDiff = Math.abs(userR - need);
   if (userR >= need) {
-    score += WEIGHTS.reading * (rDiff === 0 ? 1 : 0.85);
+    add(WEIGHTS.reading, 1);
     if (a.reading === "parent" && need > 0) reasons.push("부모가 읽어 주면 진행");
     else reasons.push("읽기 수준 OK");
-  } else if (need - userR === 1) {
-    score += WEIGHTS.reading * 0.45;
+  } else {
+    add(WEIGHTS.reading, need - userR === 1 ? 0.3 : 0);
   }
 
-  max += WEIGHTS.control;
   const userC = CONTROL_RANK[a.control] ?? 1;
   const gameC = CONTROL_GAME[game.control_difficulty] ?? 1;
   if (userC >= gameC) {
-    score += WEIGHTS.control;
+    add(WEIGHTS.control, 1);
     reasons.push("조작 난이도 적합");
-  } else if (gameC - userC === 1) {
-    score += WEIGHTS.control * 0.4;
-  }
-
-  // easy_quit prefers frustration_friendly.
-  // persistent keeps full credit for friendly games and only lightly prefers harder ones.
-  max += WEIGHTS.frustration;
-  if (a.frustration === "easy_quit") {
-    if (game.frustration_friendly) {
-      score += WEIGHTS.frustration;
-      reasons.push("실패해도 바로 이어짐");
-    }
-  } else if (a.frustration === "normal") {
-    score += game.frustration_friendly ? WEIGHTS.frustration : WEIGHTS.frustration * 0.7;
-  } else if (a.frustration === "persistent") {
-    score += WEIGHTS.frustration;
-    if (!game.frustration_friendly) score += 2;
   } else {
-    score += WEIGHTS.frustration * 0.5;
+    add(WEIGHTS.control, gameC - userC === 1 ? 0.3 : 0);
   }
 
-  // Violence is already a hard ceiling. Don't emit a generic "safe" reason:
-  // every survivor would qualify. Mention it only when the game is gentler
-  // than the ceiling the parent actually set.
-  max += WEIGHTS.violence;
+  // easy_quit needs frustration_friendly. persistent keeps full credit for
+  // friendly games and only prefers harder ones as a tiebreak.
+  if (a.frustration === "easy_quit") {
+    add(WEIGHTS.frustration, game.frustration_friendly ? 1 : 0);
+    if (game.frustration_friendly) reasons.push("실패해도 바로 이어짐");
+  } else if (a.frustration === "normal") {
+    add(WEIGHTS.frustration, game.frustration_friendly ? 1 : 0.6);
+  } else if (a.frustration === "persistent") {
+    add(WEIGHTS.frustration, 1);
+    if (!game.frustration_friendly) tiebreak += 1;
+  }
+
+  // Violence is a hard ceiling, so it adds no points. Mention it only when
+  // the game is gentler than what the parent allowed.
   const userV = VIOLENCE_RANK[a.violence] ?? 1;
   const gameV = VIOLENCE_RANK[game.mom_control?.violence_level] ?? 1;
-  if (gameV <= userV) {
-    score += WEIGHTS.violence * (gameV === userV ? 1 : 0.9);
-    if (gameV < userV) reasons.push("허용한 연출보다 순한 편");
-  }
+  if (gameV < userV) reasons.push("허용한 연출보다 순한 편");
 
-  // Session length is the preference. save_style is display text only and
-  // must not rank "anytime" as easier than "checkpoint".
-  max += WEIGHTS.session;
+  // Session length: shorter than chosen is fine (easy to stop).
+  // save_style is display text only.
   const userS = SESSION_RANK[a.session_shape];
   const gameS = SESSION_RANK[game.session_shape];
-  if (userS == null || gameS == null) {
-    score += WEIGHTS.session * 0.5;
-  } else if (gameS <= userS) {
-    score += WEIGHTS.session * (gameS === userS ? 1 : 0.85);
-    if (gameS === userS) reasons.push("끝맺음 맞음");
-  } else if (gameS === userS + 1) {
-    score += WEIGHTS.session * 0.4;
-  } else {
-    score += WEIGHTS.session * 0.15;
+  if (userS != null && gameS != null) {
+    if (gameS <= userS) {
+      add(WEIGHTS.session, 1);
+      reasons.push("끝맺음 맞음");
+    } else {
+      add(WEIGHTS.session, gameS === userS + 1 ? 0.3 : 0);
+    }
   }
 
-  max += WEIGHTS.coop;
   const pickedCoop = asList(a.coop_mode);
-  const coopTypes = game.mom_control?.coop_types || [];
-  const coopHits = pickedCoop.filter((mode) => coopTypes.includes(mode)).length;
-  const helperViaParty =
-    pickedCoop.includes("helper") && !coopTypes.includes("helper") && coopTypes.includes("party");
-  if (pickedCoop.length === 0) {
-    score += WEIGHTS.coop * 0.4;
-  } else if (coopHits === pickedCoop.length) {
-    score += WEIGHTS.coop;
-    reasons.push("함께 하기 맞음");
-  } else if (coopHits > 0) {
-    score += WEIGHTS.coop * (0.4 + 0.45 * (coopHits / pickedCoop.length));
-  } else if (helperViaParty) {
-    score += WEIGHTS.coop * 0.5;
-  } else {
-    score += WEIGHTS.coop * 0.15;
+  if (pickedCoop.length) {
+    const coopTypes = game.mom_control?.coop_types || [];
+    const hits = pickedCoop.filter((mode) => coopTypes.includes(mode)).length;
+    if (hits === pickedCoop.length) {
+      add(WEIGHTS.coop, 1);
+      reasons.push("함께 하기 맞음");
+    } else if (hits > 0) {
+      add(WEIGHTS.coop, hits / pickedCoop.length);
+    } else if (pickedCoop.includes("helper") && coopTypes.includes("party")) {
+      add(WEIGHTS.coop, 0.5); // a parent can join as a second player
+    } else {
+      add(WEIGHTS.coop, 0);
+    }
   }
 
-  max += WEIGHTS.hardware;
-  if (a.hardware === "switch2" && game.switch_2_supported) {
-    score += WEIGHTS.hardware;
-  } else if (a.hardware === "switch1" && game.switch_1_supported) {
-    score += WEIGHTS.hardware;
-  } else if (a.hardware === "lite" && game.lite_ok) {
-    score += WEIGHTS.hardware;
-  } else if (a.hardware === "switch2" && game.switch_1_supported) {
-    score += WEIGHTS.hardware * 0.7;
-  } else {
-    score += WEIGHTS.hardware * 0.3;
+  // Only Switch 2 owners have a choice to rank: titles built for Switch 2 first.
+  if (a.hardware === "switch2") {
+    const native = isSwitch2Native(game);
+    add(WEIGHTS.hardware, native ? 1 : 0.5);
+    if (native) reasons.push("스위치 2 전용");
   }
 
-  max += WEIGHTS.character;
-  // "없음" is an explicit no-preference. Score it like an empty list.
-  // Matching the token against game.characters would treat every title as a miss.
+  // "없음" or nothing picked is no preference: the question is left out.
   const chars = characterPrefs(a.characters);
-  if (chars.length === 0) {
-    score += WEIGHTS.character * 0.5;
-  } else {
+  if (chars.length) {
     const gameChars = (game.characters || []).map((c) => String(c).toLowerCase());
     const hit = chars.some((c) =>
-      gameChars.some((gc) => gc.includes(c) || c.includes(gc) || aliasHit(c, gc))
+      gameChars.some((gc) => gc.includes(c) || c.includes(gc) || aliasHit(c, gc)),
     );
-    if (hit) {
-      score += WEIGHTS.character;
-      reasons.push("선호 캐릭터");
-    } else {
-      score += WEIGHTS.character * 0.2;
-    }
+    add(WEIGHTS.character, hit ? 1 : 0);
+    if (hit) reasons.push("선호 캐릭터");
   }
 
-  max += WEIGHTS.playStyle;
   const pickedStyles = asList(a.play_style);
-  const styles = game.play_styles || [];
-  if (pickedStyles.length === 0) {
-    score += WEIGHTS.playStyle * 0.5;
-  } else {
-    const styleHits = pickedStyles.filter((style) => styles.includes(style)).length;
-    if (styleHits > 0) {
-      score += WEIGHTS.playStyle * (0.55 + 0.45 * (styleHits / pickedStyles.length));
+  if (pickedStyles.length) {
+    const styles = game.play_styles || [];
+    const hits = pickedStyles.filter((style) => styles.includes(style)).length;
+    if (hits > 0) {
+      add(WEIGHTS.playStyle, 0.6 + 0.4 * (hits / pickedStyles.length));
       reasons.push("플레이 스타일 일치");
     } else {
-      score += WEIGHTS.playStyle * 0.25;
+      add(WEIGHTS.playStyle, 0);
     }
   }
 
-  return { score, max, reasons };
+  return { score, max, reasons, tiebreak };
+}
+
+function pickReasons(reasons) {
+  const rank = (r) => {
+    const i = REASON_ORDER.indexOf(r);
+    return i < 0 ? REASON_ORDER.length : i;
+  };
+  return [...new Set(reasons)].sort((x, y) => rank(x) - rank(y)).slice(0, MAX_REASONS);
 }
 
 const NO_CHARACTER_PREF = new Set(["none", "없음"]);

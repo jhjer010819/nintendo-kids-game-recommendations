@@ -1,9 +1,9 @@
-import { matchGames, READING_RANK, VIOLENCE_RANK, SESSION_RANK } from "./matching.js";
+import { matchGames, isAboveAgeBand, READING_RANK, SESSION_RANK } from "./matching.js";
 import { withBase, GUIDE_LINKS } from "./site-paths.js";
 
 const STEP_COUNT = 3;
 
-const guideByTitle = new Map(GUIDE_LINKS.map((g) => [g.title, g.slug]));
+const guideSlugs = new Set(GUIDE_LINKS.map((g) => g.slug));
 
 const WIZARD = [
   {
@@ -524,21 +524,14 @@ function onBack() {
   }, 220);
 }
 
+/** Cautions shown on a card: situation notes first, then the game's own (max 2). */
 function cautionNotes(game, answers) {
   const notes = [];
-  if (game.id === "mario_kart8" && answers.control !== "skilled") {
-    notes.push("커브가 어려우면 일시정지 메뉴에서 스마트 스티어링을 켜 주세요.");
-  }
-  if (game.id === "mario_kart_world" && answers.control !== "skilled") {
-    notes.push("자동 가속과 핸들 보조를 켜면 코스를 끝까지 달리기 쉬워요.");
+  if (isAboveAgeBand(game, answers)) {
+    notes.push(`권장 나이(만 ${game.min_age}세)보다 조금 어려요. 처음에는 옆에서 같이 해 주세요.`);
   }
   if (game.requires_motion) {
     notes.push("조이콘을 움직여야 해서, 테이블에 내려놓고 하기는 어려워요.");
-  }
-  const userV = VIOLENCE_RANK[answers.violence] ?? 1;
-  const gameV = VIOLENCE_RANK[game.mom_control?.violence_level] ?? 1;
-  if (gameV > userV) {
-    notes.push("고르신 것보다 싸움 장면이 있어요. 첫 판은 옆에서 같이 봐 주세요.");
   }
   const userS = SESSION_RANK[answers.session_shape];
   const gameS = SESSION_RANK[game.session_shape];
@@ -552,42 +545,27 @@ function cautionNotes(game, answers) {
   if (answers.frustration === "easy_quit" && !game.frustration_friendly) {
     notes.push("같은 곳에서 막히면 속상해할 수 있어요. 오늘은 여기까지, 하고 미리 정해 주세요.");
   }
-  if (game.id === "kirby_discovery") {
-    notes.push("둘이 할 때 둘째는 커비가 아니라 다른 캐릭터로 해요.");
-  }
-  if (game.id === "pokemon_scarlet") {
-    notes.push("저장은 메뉴에서 직접 해요. 처음에는 부모가 같이 봐 주세요.");
-  }
-  if (game.id === "pokemon_letsgo") {
-    notes.push("공을 던지는 동작은 처음에 부모가 한 번 보여 주세요.");
-  }
-  if (game.id === "splatoon3") {
-    notes.push("온라인으로 겨루면 승부 때문에 기분이 오르내릴 수 있어요.");
-  }
-  if (game.id === "donkey_kong_bananza") {
-    notes.push("게임 안에서 돈을 쓰는 항목이 있어요.");
-  }
-  return notes.slice(0, 2);
+  // A game tip with a `when` condition was written for this situation, so it
+  // goes before the generic notes; unconditional game tips go after them.
+  const own = (game.cautions || []).filter((item) => item?.text && cautionApplies(item.when, answers));
+  const targeted = own.filter((item) => item.when).map((item) => item.text);
+  const general = own.filter((item) => !item.when).map((item) => item.text);
+  return [...targeted, ...notes, ...general].slice(0, 2);
+}
+
+/** `when` maps an answer key to the values that show the caution. */
+function cautionApplies(when, answers) {
+  if (!when) return true;
+  return Object.entries(when).every(([key, values]) => {
+    const picked = answers[key];
+    const list = Array.isArray(values) ? values : [values];
+    if (Array.isArray(picked)) return picked.some((value) => list.includes(value));
+    return list.includes(picked);
+  });
 }
 
 function gameKind(game) {
-  const kinds = {
-    kirby_discovery: "동그란 커비가 길을 삼키며 앞으로 가는 모험이에요. 떨어져도 그 자리에서 다시 시작돼요.",
-    mario_wonder: "마리오가 옆으로 뛰어가는 모험이에요. 꽃의 힘으로 길이 갑자기 바뀌어요.",
-    yoshi_crafted: "요시가 알을 던지며 천천히 나아가는 모험이에요. 날개로 떠 있을 수도 있어요.",
-    mario_kart8: "가족과 짧게 한 판씩 달리는 카트 놀이예요.",
-    animal_crossing: "싸우지 않고, 섬을 가꾸고 주민을 만나는 생활 놀이예요.",
-    pokemon_scarlet: "넓은 길을 다니며 포켓몬을 만나고 모으는 모험이에요.",
-    nintendo_sports: "조이콘을 움직여 볼링이나 테니스처럼 짧게 하는 스포츠예요.",
-    zelda_echoes: "퍼즐을 풀고 길을 찾는 탐험이에요.",
-    splatoon3: "잉크로 바닥을 칠해 영역을 넓히는 팀 놀이예요.",
-    kirby_fighters2: "커비끼리 짧게 한 판씩 붙어 노는 놀이예요. 맞으면 통통 튀어요.",
-    pokemon_letsgo: "공을 던져 포켓몬을 만나고 같이 길을 가는 놀이예요.",
-    ring_fit: "링을 밀고 당기며 몸을 움직이는 운동 모험이에요.",
-    mario_kart_world: "스위치 2에서 짧게 한 판씩 달리는 카트 놀이예요.",
-    donkey_kong_bananza: "스위치 2에서 주먹으로 길을 내며 탐험하는 놀이예요. 부모가 옆에서 도와줄 수 있어요.",
-  };
-  return kinds[game.id] || String(game.summary || "").trim();
+  return String(game.kind || game.summary || "").trim();
 }
 
 function parentReason(reason, game, answers) {
@@ -620,6 +598,7 @@ function parentReason(reason, game, answers) {
     "끝맺음 맞음": "고르신 만큼의 길이로 끝나요",
     "함께 하기 맞음": "같이 하는 방식이 맞아요",
     "선호 캐릭터": "좋아하는 캐릭터가 나와요",
+    "스위치 2 전용": "스위치 2에 맞춰 나온 게임이에요",
   };
   return copy[reason] || "";
 }
@@ -644,7 +623,7 @@ function resultCard(item, index) {
   const game = item.game;
   const notes = cautionNotes(game, state.answers);
   const top = index === 0;
-  const href = guideByTitle.has(game.title) ? withBase(`games/${guideByTitle.get(game.title)}.html`) : "";
+  const href = guideSlugs.has(game.guide_slug) ? withBase(`games/${game.guide_slug}.html`) : "";
   const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
   const badge = `<span class="rank-pill">${top ? "가장 잘 맞아요" : `${index + 1}위`}</span>`;
   const pct = Number.isFinite(item.matchPct)

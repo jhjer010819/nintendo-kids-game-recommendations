@@ -2,8 +2,14 @@
  * Scoring smoke checks for the wizard changes.
  * Run: npm test
  */
-import { matchGames } from "../js/matching.js";
+import { existsSync } from "node:fs";
+import { matchGames, softScore, MAX_REASONS, MIN_MATCH_PCT } from "../js/matching.js";
 import games from "../public/data/games.json" with { type: "json" };
+
+const ANSWER_KEYS = new Set([
+  "age", "reading", "control", "frustration", "violence",
+  "session_shape", "coop_mode", "hardware", "characters", "play_style",
+]);
 
 let failed = 0;
 
@@ -84,7 +90,11 @@ assert(
 
 const friendly = one(shell({ id: "friendly", frustration_friendly: true }), base);
 const tough = one(shell({ id: "tough", frustration_friendly: false }), base);
-assert(Math.abs(tough.score - friendly.score - 2) < 0.001, `persistent light boost is ${tough.score - friendly.score}`);
+assert(friendly.matchPct === tough.matchPct, "persistent does not cut friendly games");
+assert(
+  matchGames([shell({ id: "friendly", frustration_friendly: true }), shell({ id: "tough", frustration_friendly: false })], base)[0].game.id === "tough",
+  "persistent prefers harder games only as a tiebreak",
+);
 
 const quitFriendly = one(
   shell({ id: "quit-f", frustration_friendly: true }),
@@ -184,10 +194,93 @@ const missedPlain = one(plainGame, { ...base, characters: ["mario"] });
 const noneOnTagged = one(plainGame, noneChar);
 assert(Math.abs(neutralMario.score - noneMario.score) < 0.001, "none does not change a matching franchise score");
 assert(pickedMario.score > neutralMario.score, "a chosen franchise still outranks no preference");
-assert(noneOnTagged.score > missedPlain.score, "none stays neutral instead of missing a fake character");
+assert(noneOnTagged.matchPct > missedPlain.matchPct, "none stays neutral instead of missing a fake character");
 assert(!noneOnTagged.reasons.includes("선호 캐릭터"), "a game tagged 없음 is not treated as a match");
 const mixed = one(marioGame, { ...base, characters: ["none", "mario"] });
 assert(Math.abs(mixed.score - pickedMario.score) < 0.001, "none is ignored when a franchise is also chosen");
+
+// --- Scoring scale -------------------------------------------------------
+const ages = ["3-4", "5-7", "8-10", "11+"];
+const hw = ["switch1", "switch2", "lite"];
+let overflow = 0;
+let tooManyReasons = 0;
+for (const age of ages) {
+  for (const hardware of hw) {
+    for (const frustration of ["easy_quit", "normal", "persistent"]) {
+      const answers = { ...base, age, hardware, frustration, reading: "parent", characters: ["mario"] };
+      for (const game of games) {
+        const { score, max } = softScore(game, answers);
+        if (score > max + 1e-9) overflow += 1;
+      }
+      for (const row of matchGames(games, answers)) {
+        if (row.reasons.length > MAX_REASONS) tooManyReasons += 1;
+        if (row.matchPct < MIN_MATCH_PCT) tooManyReasons += 1;
+      }
+    }
+  }
+}
+assert(overflow === 0, "score never exceeds max");
+assert(tooManyReasons === 0, `cards keep at most ${MAX_REASONS} reasons and pass the cutoff`);
+
+const miss = one(
+  shell({ id: "miss", control_difficulty: "어려움", play_styles: ["sports"], session_shape: "open_ended" }),
+  { ...base, control: "beginner", session_shape: "short_match", play_style: ["adventure"], characters: [] },
+);
+const fit = one(shell({ id: "fit", session_shape: "short_match" }), {
+  ...base, control: "beginner", session_shape: "short_match", play_style: ["adventure"], characters: [],
+});
+assert(fit.matchPct - miss.matchPct >= 30, `mismatches earn no free credit (${fit.matchPct} vs ${miss.matchPct})`);
+
+// --- Violence ceiling ----------------------------------------------------
+const gentle = one(shell({ id: "gentle", mom_control: { violence_level: "strict" } }), base);
+const edgy = one(shell({ id: "edgy", mom_control: { violence_level: "action" } }), base);
+assert(gentle.matchPct === edgy.matchPct, "gentler games are not marked down when action is allowed");
+
+// --- Age -----------------------------------------------------------------
+const toddler = { ...base, age: "3-4", reading: "parent", control: "beginner" };
+const sixUp = shell({ id: "six-up", min_age: 6 });
+const fiveUp = shell({ id: "five-up", min_age: 5 });
+const fourUp = shell({ id: "four-up", min_age: 4 });
+const threeUp = shell({ id: "three-up", min_age: 3, max_age: 8 });
+assert(matchGames([sixUp], toddler).length === 0, "3-4 drops titles for 6+");
+assert(matchGames([fiveUp], toddler).length === 1, "3-4 keeps a 5+ title inside the grace year");
+const rank = matchGames([fiveUp, fourUp, threeUp], toddler).map((row) => row.game.id);
+assert(rank.join() === "three-up,four-up,five-up", `younger titles rank first for 3-4 (${rank.join()})`);
+assert(softScore(threeUp, toddler).reasons.includes("연령 적합"), "a 3+ title is age-fit for 3-4");
+assert(!softScore(fourUp, toddler).reasons.includes("연령 적합"), "a 4+ title is not called age-fit for a 3-year-old");
+const older = { ...base, age: "11+" };
+const kidsOnly = shell({ id: "kids-only", min_age: 4, max_age: 9 });
+const teen = shell({ id: "teen", min_age: 8, max_age: 14 });
+assert(one(teen, older).matchPct > one(kidsOnly, older).matchPct, "11+ ranks titles made for younger children lower");
+
+// --- Switch 2 ------------------------------------------------------------
+const native = shell({ id: "native", switch_1_supported: false });
+const compat = shell({ id: "compat" });
+const edition = shell({ id: "edition", switch_2_native: true });
+const onSwitch2 = { ...base, hardware: "switch2" };
+assert(one(native, onSwitch2).matchPct > one(compat, onSwitch2).matchPct, "Switch 2 ranks its own titles first");
+assert(one(edition, onSwitch2).matchPct === one(native, onSwitch2).matchPct, "switch_2_native marks a Switch 2 Edition");
+assert(one(native, onSwitch2).matchPct - one(compat, onSwitch2).matchPct <= 5, "the Switch 2 boost is a nudge, not an override");
+assert(one(compat, base).matchPct === one(compat, { ...base, hardware: "lite" }).matchPct, "Switch 1 and Lite owners get no hardware points");
+const sports = shell({ id: "sports-native", switch_1_supported: false, play_styles: ["sports"] });
+const puzzle = shell({ id: "puzzle-compat", play_styles: ["puzzle"] });
+assert(
+  matchGames([sports, puzzle], { ...onSwitch2, play_style: ["puzzle"] })[0].game.id === "puzzle-compat",
+  "a picked play style outranks the Switch 2 boost",
+);
+
+// --- Catalog fields ------------------------------------------------------
+for (const game of games) {
+  assert(typeof game.kind === "string" && game.kind.trim().length > 0, `${game.id} has kind copy`);
+  assert(Array.isArray(game.cautions), `${game.id} has a cautions list`);
+  for (const caution of game.cautions || []) {
+    const keys = Object.keys(caution.when || {});
+    assert(Boolean(caution.text) && keys.every((key) => ANSWER_KEYS.has(key)), `${game.id} caution uses known answer keys`);
+  }
+  if (game.guide_slug) {
+    assert(existsSync(new URL(`../games/${game.guide_slug}.html`, import.meta.url)), `${game.id} guide_slug has a page`);
+  }
+}
 
 if (failed) {
   console.error(`${failed} failed`);
