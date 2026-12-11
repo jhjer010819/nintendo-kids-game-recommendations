@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node scripts/smoke-matching.mjs"
+    "test": "node scripts/smoke-matching.mjs",
+    "pool": "node scripts/game-pool/build-pool.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"
