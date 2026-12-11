@@ -1,4 +1,11 @@
-import { matchGames, isAboveAgeBand, READING_RANK, SESSION_RANK } from "./matching.js";
+import {
+  matchGames,
+  isAboveAgeBand,
+  characterOptionsFor,
+  CHARACTER_GROUPS,
+  READING_RANK,
+  SESSION_RANK,
+} from "./matching.js";
 import { withBase, GUIDE_LINKS } from "./site-paths.js";
 
 const STEP_COUNT = 3;
@@ -130,19 +137,8 @@ const WIZARD = [
         title: "좋아하는 캐릭터",
         missing: "캐릭터",
         multi: true,
-        options: [
-          { value: "mario", label: "마리오", summary: "마리오", hint: "마리오와 요시가 나오는 게임을 더 봐요." },
-          { value: "kirby", label: "커비", summary: "커비", hint: "동그란 커비가 나오는 게임을 더 봐요." },
-          { value: "pokemon", label: "포켓몬", summary: "포켓몬", hint: "피카츄 등 포켓몬이 나오는 게임을 더 봐요." },
-          { value: "animal", label: "동물의 숲", summary: "동물의 숲", hint: "동물의 숲 주민과 섬이 나오는 게임을 더 봐요." },
-          {
-            value: "none",
-            label: "없음",
-            summary: "없음",
-            exclusive: true,
-            hint: "좋아하는 캐릭터가 없어도 돼요. 특정 시리즈를 더 추천하지 않아요.",
-          },
-        ],
+        // Options follow the age picked in step 1 (CHARACTER_SETS in matching.js).
+        optionsFor: (answers) => characterChoices(answers.age),
       },
       {
         id: "play_style",
@@ -160,6 +156,32 @@ const WIZARD = [
     ],
   },
 ];
+
+const NO_CHARACTER = {
+  value: "none",
+  label: "없음",
+  summary: "없음",
+  exclusive: true,
+  hint: "좋아하는 캐릭터가 없어도 돼요. 특정 시리즈를 더 추천하지 않아요.",
+};
+
+function characterChoices(age) {
+  const picks = characterOptionsFor(age).map((key) => {
+    const group = CHARACTER_GROUPS[key];
+    return { value: key, label: group.label, summary: group.label, hint: group.hint };
+  });
+  return [...picks, NO_CHARACTER];
+}
+
+function groupOptions(group) {
+  return group.optionsFor ? group.optionsFor(state.answers) : group.options;
+}
+
+/** Drop character picks the new age band does not offer. */
+function pruneCharacters() {
+  const allowed = new Set(characterChoices(state.answers.age).map((opt) => opt.value));
+  state.answers.characters = (state.answers.characters || []).filter((key) => allowed.has(key));
+}
 
 function blankAnswers() {
   return {
@@ -305,10 +327,10 @@ function activeHint(group) {
     if (!picked.length) return "";
     const last = state.lastPicked[group.id];
     const key = picked.includes(last) ? last : picked[picked.length - 1];
-    return group.options.find((opt) => opt.value === key)?.hint || "";
+    return groupOptions(group).find((opt) => opt.value === key)?.hint || "";
   }
   if (!value) return "";
-  return group.options.find((opt) => opt.value === value)?.hint || "";
+  return groupOptions(group).find((opt) => opt.value === value)?.hint || "";
 }
 
 function progressPct() {
@@ -317,16 +339,19 @@ function progressPct() {
 
 function chipColumns(group) {
   if (group.layout === "stack") return 1;
-  return group.options.length === 3 ? 3 : 2;
+  return groupOptions(group).length === 3 ? 3 : 2;
 }
 
 function chipHtml(group) {
   const selected = selectedValues(group);
   const cols = chipColumns(group);
-  const buttons = group.options
+  const options = groupOptions(group);
+  // "없음" spans the row only when the other chips leave no empty cell.
+  const regular = options.filter((opt) => !opt.exclusive).length;
+  const buttons = options
     .map((opt) => {
       const on = selected.has(opt.value);
-      const wide = opt.exclusive ? " chip-wide" : "";
+      const wide = opt.exclusive && (cols === 1 || regular % cols === 0) ? " chip-wide" : "";
       return `
         <button type="button" class="chip${on ? " is-on" : ""}${wide}" data-group="${group.id}" data-value="${opt.value}" aria-pressed="${on ? "true" : "false"}">
           <span class="chip-check">${icon("check")}</span>
@@ -430,14 +455,14 @@ function onChip(chip) {
   if (!group) return;
   const value = chip.dataset.value;
   if (group.multi) {
-    const option = group.options.find((item) => item.value === value);
+    const option = groupOptions(group).find((item) => item.value === value);
     const current = Array.isArray(state.answers[group.id]) ? state.answers[group.id] : [];
     const index = current.indexOf(value);
     let next;
     if (option?.exclusive) {
       next = index >= 0 ? [] : [value];
     } else {
-      const exclusive = new Set(group.options.filter((item) => item.exclusive).map((item) => item.value));
+      const exclusive = new Set(groupOptions(group).filter((item) => item.exclusive).map((item) => item.value));
       next = index >= 0
         ? current.filter((item) => item !== value)
         : current.filter((item) => !exclusive.has(item)).concat(value);
@@ -447,6 +472,7 @@ function onChip(chip) {
   } else {
     state.answers[group.id] = value;
     state.lastPicked[group.id] = value;
+    if (group.id === "age") pruneCharacters();
   }
   paintStep();
 }

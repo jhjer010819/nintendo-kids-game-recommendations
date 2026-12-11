@@ -247,9 +247,7 @@ export function softScore(game, a) {
   const chars = characterPrefs(a.characters);
   if (chars.length) {
     const gameChars = (game.characters || []).map((c) => String(c).toLowerCase());
-    const hit = chars.some((c) =>
-      gameChars.some((gc) => gc.includes(c) || c.includes(gc) || aliasHit(c, gc)),
-    );
+    const hit = chars.some((c) => characterHit(c, gameChars));
     add(WEIGHTS.character, hit ? 1 : 0);
     if (hit) reasons.push("선호 캐릭터");
   }
@@ -285,13 +283,43 @@ function characterPrefs(value) {
     .filter((item) => item && !NO_CHARACTER_PREF.has(item));
 }
 
-function aliasHit(userKey, gameChar) {
-  const aliases = {
-    mario: ["마리오", "요시", "mario", "yoshi"],
-    kirby: ["커비", "kirby"],
-    pokemon: ["포켓몬", "피카츄", "pokemon"],
-    animal: ["동물", "동물주민", "animal"],
-  };
-  const list = aliases[userKey] || [userKey];
-  return list.some((x) => gameChar.includes(x.toLowerCase()));
+/**
+ * Character choices in the wizard. Each key matches any of its names in a
+ * game's `characters`. Small franchises are grouped so a pick changes results.
+ */
+export const CHARACTER_GROUPS = {
+  mario: { label: "마리오", names: ["마리오", "요시", "루이지", "피치", "키노피오", "mario", "yoshi"], hint: "마리오·요시·피치가 나오는 게임을 더 봐요." },
+  kirby: { label: "커비", names: ["커비", "kirby"], hint: "동그란 커비가 나오는 게임을 더 봐요." },
+  pokemon: { label: "포켓몬", names: ["포켓몬", "피카츄", "pokemon"], hint: "피카츄 등 포켓몬이 나오는 게임을 더 봐요." },
+  cartoon: { label: "만화 친구들", names: ["뽀로로", "블루이", "퍼피 구조대", "짱구", "도라에몽"], hint: "뽀로로·블루이·퍼피 구조대처럼 만화 속 친구들이 나오는 게임을 더 봐요." },
+  cartoon_school: { label: "만화 친구들", names: ["뽀로로", "블루이", "퍼피 구조대", "짱구", "도라에몽"], hint: "뽀로로·블루이·짱구·도라에몽처럼 만화 속 친구들이 나오는 게임을 더 봐요." },
+  sanrio_disney: { label: "헬로키티·디즈니", names: ["헬로키티", "산리오", "디즈니", "미키"], hint: "헬로키티 같은 산리오 친구들이나 미키가 나오는 게임을 더 봐요." },
+  sonic_lego: { label: "소닉·레고", names: ["소닉", "레고"], hint: "소닉이나 레고로 만든 세계가 나오는 게임을 더 봐요." },
+  lego_minecraft: { label: "레고·마인크래프트", names: ["레고", "마인크래프트"], hint: "블록으로 만드는 레고·마인크래프트 게임을 더 봐요." },
+  sonic: { label: "소닉", names: ["소닉"], hint: "빠르게 달리는 소닉이 나오는 게임을 더 봐요." },
+  zelda: { label: "젤다", names: ["젤다", "링크"], hint: "링크와 젤다 공주가 나오는 탐험 게임을 더 봐요." },
+  // Kept so older links and answers still score; no longer offered.
+  animal: { label: "동물의 숲", names: ["동물주민", "animal"], hint: "" },
+};
+
+/** Five characters per age band, chosen from where the catalog has titles. */
+export const CHARACTER_SETS = {
+  "3-4": ["mario", "kirby", "pokemon", "cartoon", "sanrio_disney"],
+  "5-7": ["mario", "kirby", "pokemon", "cartoon_school", "sonic_lego"],
+  "8-10": ["mario", "pokemon", "kirby", "lego_minecraft", "sonic"],
+  "11+": ["mario", "pokemon", "zelda", "lego_minecraft", "sonic"],
+};
+
+export function characterOptionsFor(ageKey) {
+  return CHARACTER_SETS[ageKey] || CHARACTER_SETS["5-7"];
+}
+
+function characterHit(userKey, gameChars) {
+  const group = CHARACTER_GROUPS[userKey];
+  if (group) {
+    const names = group.names.map((x) => x.toLowerCase());
+    return gameChars.some((gc) => names.some((name) => gc.includes(name)));
+  }
+  // A free-text name (not a wizard key) matches loosely.
+  return gameChars.some((gc) => gc.includes(userKey) || userKey.includes(gc));
 }

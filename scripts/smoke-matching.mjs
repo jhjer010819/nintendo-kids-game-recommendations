@@ -3,7 +3,16 @@
  * Run: npm test
  */
 import { existsSync } from "node:fs";
-import { matchGames, hardFilter, softScore, MAX_REASONS, MIN_MATCH_PCT } from "../js/matching.js";
+import {
+  matchGames,
+  hardFilter,
+  softScore,
+  ageRange,
+  CHARACTER_GROUPS,
+  CHARACTER_SETS,
+  MAX_REASONS,
+  MIN_MATCH_PCT,
+} from "../js/matching.js";
 import games from "../public/data/games.json" with { type: "json" };
 
 const ANSWER_KEYS = new Set([
@@ -272,6 +281,26 @@ assert(
   matchGames([sports, puzzle], { ...onSwitch2, play_style: ["puzzle"] })[0].game.id === "puzzle-compat",
   "a picked play style outranks the Switch 2 boost",
 );
+
+// --- Character choices by age -------------------------------------------
+const pickedChar = (game, key) => softScore(game, { ...base, characters: [key] }).reasons.includes("선호 캐릭터");
+for (const [age, keys] of Object.entries(CHARACTER_SETS)) {
+  assert(keys.length === 5, `${age} offers five characters`);
+  const [lo, hi] = ageRange(age);
+  for (const key of keys) {
+    assert(Boolean(CHARACTER_GROUPS[key]?.label && CHARACTER_GROUPS[key]?.hint), `${key} has a label and hint`);
+    const fits = games.filter((game) => game.min_age <= hi + 1 && game.max_age >= lo && pickedChar(game, key));
+    assert(fits.length >= 2, `${age} ${key} has ${fits.length} titles for that age`);
+  }
+}
+const byId = (id) => games.find((game) => game.id === id);
+assert(pickedChar(byId("pororo_sports_day"), "cartoon"), "만화 친구들 picks Pororo");
+assert(pickedChar(byId("shinchan_coal_town"), "cartoon_school"), "만화 친구들 (5-7) picks 짱구");
+assert(pickedChar(byId("zelda_echoes"), "zelda"), "젤다 picks Echoes of Wisdom");
+assert(pickedChar(byId("minecraft"), "lego_minecraft") && pickedChar(byId("lego_worlds"), "lego_minecraft"), "레고·마인크래프트 picks both");
+assert(pickedChar(byId("animal_crossing"), "animal"), "old 동물의 숲 answers still score");
+assert(!pickedChar(byId("sonic_superstars"), "mario"), "마리오 does not pick Sonic");
+assert(!pickedChar(byId("lego_worlds"), "sonic"), "소닉 does not pick LEGO");
 
 // --- Catalog fields ------------------------------------------------------
 for (const game of games) {
