@@ -732,7 +732,8 @@ function resultCard(item, index) {
   const top = index === 0;
   const href = guideSlugs.has(game.guide_slug) ? withBase(`games/${game.guide_slug}.html`) : "";
   const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
-  const badge = `<span class="rank-pill">${top ? "가장 잘 맞아요" : `${index + 1}위`}</span>`;
+  // Two lines, like the 엄마 안심 지수 badge beside it.
+  const badge = `<span class="rank-pill"><small>${top ? "가장 잘 맞아요" : "추천 순위"}</small>${index + 1}위</span>`;
   const safety = safetyIndex(game, state.answers);
   const tier = safetyTier(safety);
   const pill = `<span class="safety-pill tier-${tier.key}" aria-label="엄마 안심 지수: ${tier.label}">${icon("shield")}<span class="safety-pill-text"><small>엄마 안심 지수</small>${tier.label}</span></span>`;

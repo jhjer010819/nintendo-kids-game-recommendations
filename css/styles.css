@@ -589,14 +589,23 @@ body::before {
 
 .rank-pill {
   display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 3px 10px;
-  border-radius: 99px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 42px;
+  padding: 6px 12px;
+  border-radius: 12px;
   background: var(--brand);
   color: #fff;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.rank-pill small {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.9;
 }
 
 .fit-label {
@@ -670,6 +679,7 @@ body::before {
 }
 
 .safety-pill {
+  min-height: 42px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
