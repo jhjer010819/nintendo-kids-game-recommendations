@@ -13,6 +13,7 @@ import {
   MAX_RESULTS,
   STYLE_GROUPS,
   styleHit,
+  safetyIndex,
   MAX_REASONS,
   MIN_MATCH_PCT,
 } from "../js/matching.js";
@@ -350,6 +351,21 @@ for (const age of ["5-7", "8-10", "11+"]) {
     assert(adv >= 2 && make >= 2, `${age} ${violence} 모험+만들기 shows both (${adv}/${make})`);
     assert(onlyOne >= 2, `${age} ${violence} 모험+만들기 is not all dual-tagged games`);
   }
+}
+
+// --- 엄마 안심 지수 ---------------------------------------------------------
+for (const game of games) {
+  assert(["none", "dlc", "ongoing"].includes(game.mom_control.spend), `${game.id} has a spend value`);
+  assert(["none", "optional", "core"].includes(game.mom_control.online), `${game.id} has an online value`);
+  const index = safetyIndex(game);
+  assert(index.total === 5 && index.safe >= 0 && index.safe <= 5 && index.items.every((i) => i.short && i.detail), `${game.id} safety index is complete`);
+}
+assert(safetyIndex(byId("fall_guys")).items.find((i) => i.key === "online").level === "watch", "Fall Guys is online-first");
+assert(safetyIndex(byId("just_dance_2024")).items.find((i) => i.key === "spend").level === "watch", "Just Dance has a subscription");
+assert(safetyIndex(byId("snipperclips")).items.find((i) => i.key === "spend").level === "safe", "Snipperclips has nothing more to buy");
+{
+  const counts = new Set(games.map((game) => safetyIndex(game).safe));
+  assert(counts.size >= 4, "the safety index tells games apart");
 }
 
 // --- Catalog fields ------------------------------------------------------

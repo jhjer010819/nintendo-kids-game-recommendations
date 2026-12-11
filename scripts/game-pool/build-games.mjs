@@ -9,12 +9,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TAGS } from "./tags.mjs";
+import { SPEND, ONLINE, VERIFY as SAFETY_VERIFY } from "./safety.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const { pool } = JSON.parse(readFileSync(join(root, "docs", "game-pool", "pool.json"), "utf8"));
 
 const SESSION = { S: "short_match", T: "stage", O: "open_ended" };
 const errors = [];
+const levelOf = (table, id) => Object.keys(table).find((level) => table[level].includes(id)) || "none";
 
 const games = pool.filter((p) => p.pass).map((p) => {
   const t = TAGS[p.title];
@@ -41,14 +43,15 @@ const games = pool.filter((p) => p.pass).map((p) => {
     characters: t.ch,
     play_styles: t.st,
     session_shape: SESSION[t.se],
-    mom_control: { violence_level: t.v, coop_types: t.co },
+    mom_control: { violence_level: t.v, coop_types: t.co, spend: levelOf(SPEND, t.id), online: levelOf(ONLINE, t.id) },
     kind: t.k,
     cautions: (t.ca || []).map((c) => (typeof c === "string" ? { text: c } : c)),
   };
   if (p.tier === "A") game.popular = true;
   if (t.guide) game.guide_slug = t.guide;
   if (p.price_krw) game.price_krw = p.price_krw;
-  if (t.verify?.length) game.verify = t.verify;
+  const verify = [...(t.verify || []), ...(SAFETY_VERIFY.includes(t.id) ? ["spend", "online"] : [])];
+  if (verify.length) game.verify = verify;
   for (const [key, ok] of [
     ["session_shape", Boolean(game.session_shape)],
     ["violence_level", ["strict", "cartoon", "action"].includes(t.v)],
@@ -60,6 +63,11 @@ const games = pool.filter((p) => p.pass).map((p) => {
   ]) if (!ok) errors.push(`${t.id}: bad ${key}`);
   return game;
 }).filter(Boolean);
+
+const ids = new Set(games.map((g) => g.id));
+for (const id of [...Object.values(SPEND).flat(), ...Object.values(ONLINE).flat(), ...SAFETY_VERIFY]) {
+  if (!ids.has(id)) errors.push(`safety.mjs: unknown id ${id}`);
+}
 
 if (errors.length) {
   console.error(errors.join("\n"));

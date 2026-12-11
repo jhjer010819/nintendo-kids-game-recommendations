@@ -669,6 +669,103 @@ body::before {
   line-height: 1.35;
 }
 
+.safety {
+  margin: 0 0 10px;
+  border-radius: 12px;
+  background: #faf6f3;
+}
+
+.safety summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 10px 34px 10px 12px;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+
+.safety summary::-webkit-details-marker { display: none; }
+
+.safety summary::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--flow-muted);
+  border-bottom: 2px solid var(--flow-muted);
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.safety[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.safety summary:focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 2px; border-radius: 12px; }
+
+.safety-head {
+  color: var(--flow-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.safety-head b { font-weight: 900; }
+
+.safety-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.safety-tag {
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.safety-tag.is-safe { background: var(--safe-bg); color: var(--safe-fg); }
+.safety-tag.is-ok { background: #efeae6; color: #5a504a; }
+.safety-tag.is-watch { background: var(--caution-bg); color: var(--caution-fg); }
+
+.safety-list {
+  margin: 0;
+  padding: 0 12px 10px;
+  list-style: none;
+}
+
+.safety-list li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid #eee5df;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--flow-text);
+}
+
+.safety-level {
+  flex: none;
+  min-width: 34px;
+  padding: 1px 0;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  align-self: flex-start;
+}
+
+.safety-list .is-safe .safety-level { background: var(--safe-bg); color: var(--safe-fg); }
+.safety-list .is-ok .safety-level { background: #efeae6; color: #5a504a; }
+.safety-list .is-watch .safety-level { background: var(--caution-bg); color: var(--caution-fg); }
+
+.safety-text b {
+  display: block;
+  color: var(--flow-ink);
+  font-weight: 700;
+}
+
 .caution {
   display: flex;
   align-items: flex-start;

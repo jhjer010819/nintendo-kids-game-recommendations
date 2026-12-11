@@ -419,3 +419,70 @@ function characterHit(userKey, gameChars) {
   // A free-text name (not a wizard key) matches loosely.
   return gameChars.some((gc) => gc.includes(userKey) || userKey.includes(gc));
 }
+
+/**
+ * 엄마 안심 지수: five things about the game itself that a parent watches,
+ * each 안심 (safe) / 보통 (ok) / 주의 (watch). It does not depend on the
+ * answers and does not change the ranking; it is shown on the card.
+ */
+export const SAFETY_ITEMS = [
+  {
+    key: "violence",
+    label: "싸움 연출",
+    level: (g) => ({ strict: "safe", cartoon: "ok", action: "watch" })[g.mom_control?.violence_level] || "ok",
+    text: {
+      safe: ["싸움 없음", "싸우거나 때리는 장면이 없어요."],
+      ok: ["만화풍 싸움", "피가 나지 않는 만화 같은 싸움이 있어요. 밟기, 몬스터 배틀 정도예요."],
+      watch: ["칼·무기", "칼이나 무기로 싸우는 장면이 있어요."],
+    },
+  },
+  {
+    key: "stop",
+    label: "끊기 쉬움",
+    level: (g) => ({ short_match: "safe", stage: "ok", open_ended: "watch" })[g.session_shape] || "ok",
+    text: {
+      safe: ["한 판이 짧아요", "몇 분이면 한 판이 끝나서 약속한 시간에 끄기 쉬워요."],
+      ok: ["스테이지 단위", "한 스테이지씩 끝나서 그 사이에 끊으면 돼요."],
+      watch: ["계속 이어져요", "끝이 따로 없어서 끌 시간을 미리 정해 두는 게 좋아요."],
+    },
+  },
+  {
+    key: "frustration",
+    label: "실패 스트레스",
+    level: (g) => (g.frustration_friendly ? "safe" : g.control_difficulty === "어려움" ? "watch" : "ok"),
+    text: {
+      safe: ["실패 부담 적음", "실패해도 바로 다시 이어져서 속상할 일이 적어요."],
+      ok: ["가끔 막혀요", "막히는 구간이 있어요. 옆에서 한 번씩 도와주면 좋아요."],
+      watch: ["막히면 반복", "어려운 구간을 여러 번 다시 해야 해서 쉽게 속상할 수 있어요."],
+    },
+  },
+  {
+    key: "spend",
+    label: "돈 쓸 일",
+    level: (g) => ({ none: "safe", dlc: "ok", ongoing: "watch" })[g.mom_control?.spend] || "safe",
+    text: {
+      safe: ["추가 결제 없음", "게임을 사면 더 낼 돈이 없어요."],
+      ok: ["유료 확장 있음", "한 번 사는 유료 확장이 있어요. 없어도 충분히 놀 수 있어요."],
+      watch: ["구독·게임 내 결제", "구독이나 게임 안 결제가 있어요. 결제 비밀번호를 걸어 두세요."],
+    },
+  },
+  {
+    key: "online",
+    label: "온라인",
+    level: (g) => ({ none: "safe", optional: "ok", core: "watch" })[g.mom_control?.online] || "safe",
+    text: {
+      safe: ["집에서만 놀아요", "온라인 없이 혼자나 가족끼리 놀아요."],
+      ok: ["온라인 선택", "온라인으로 다른 사람과 할 수도 있어요. 자녀 보호 설정으로 막을 수 있어요."],
+      watch: ["온라인 중심", "온라인에서 모르는 사람과 함께 노는 게 중심이에요."],
+    },
+  },
+];
+
+export function safetyIndex(game) {
+  const items = SAFETY_ITEMS.map((item) => {
+    const level = item.level(game);
+    const [short, detail] = item.text[level];
+    return { key: item.key, label: item.label, level, short, detail };
+  });
+  return { safe: items.filter((i) => i.level === "safe").length, total: items.length, items };
+}

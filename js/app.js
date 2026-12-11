@@ -4,6 +4,7 @@ import {
   characterOptionsFor,
   STYLE_GROUPS,
   styleHit,
+  safetyIndex,
   CHARACTER_GROUPS,
   READING_RANK,
   SESSION_RANK,
@@ -655,6 +656,32 @@ function cautionHtml(notes) {
   return `<div class="caution">${icon("alert")}<p>${escapeHtml(notes.join(" "))}</p></div>`;
 }
 
+const SAFETY_WORD = { safe: "안심", ok: "보통", watch: "주의" };
+
+/** 엄마 안심 지수: the items that are not 안심 in the summary, all five when opened. */
+function safetyHtml(safety) {
+  const flagged = safety.items.filter((i) => i.level !== "safe");
+  const summary = flagged.length
+    ? flagged.map((i) => `<span class="safety-tag is-${i.level}">${escapeHtml(i.short)}</span>`).join("")
+    : `<span class="safety-tag is-safe">싸움·끊기·실패·돈·온라인 모두 안심</span>`;
+  const rows = safety.items
+    .map(
+      (i) => `<li class="is-${i.level}">
+        <span class="safety-level">${SAFETY_WORD[i.level]}</span>
+        <span class="safety-text"><b>${escapeHtml(i.label)} · ${escapeHtml(i.short)}</b>${escapeHtml(i.detail)}</span>
+      </li>`,
+    )
+    .join("");
+  return `
+    <details class="safety">
+      <summary>
+        <span class="safety-head">${flagged.length ? "확인할 점" : "안심 항목"}</span>
+        <span class="safety-tags">${summary}</span>
+      </summary>
+      <ul class="safety-list">${rows}</ul>
+    </details>`;
+}
+
 function resultCard(item, index) {
   const game = item.game;
   const notes = cautionNotes(game, state.answers);
@@ -662,9 +689,8 @@ function resultCard(item, index) {
   const href = guideSlugs.has(game.guide_slug) ? withBase(`games/${game.guide_slug}.html`) : "";
   const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
   const badge = `<span class="rank-pill">${top ? "가장 잘 맞아요" : `${index + 1}위`}</span>`;
-  const pct = Number.isFinite(item.matchPct)
-    ? `<span class="fit-label"><span class="fit-word">적합도</span><span class="fit-num">${item.matchPct}%</span></span>`
-    : "";
+  const safety = safetyIndex(game);
+  const pill = `<span class="fit-label" aria-label="엄마 안심 지수 ${safety.total}개 중 ${safety.safe}개 안심"><span class="fit-word">엄마 안심</span><span class="fit-num">${safety.safe}/${safety.total}</span></span>`;
   const kind = gameKind(game);
   const kindHtml = kind ? `<p class="kind">${escapeHtml(kind)}</p>` : "";
   return `
@@ -672,13 +698,14 @@ function resultCard(item, index) {
       <div class="card-head${top ? "" : " is-quiet"}">
         <div class="card-kicker">
           ${badge}
-          ${pct}
+          ${pill}
         </div>
         <h2 class="game-title">${escapeHtml(game.title)}</h2>
       </div>
       <div class="card-body">
         ${kindHtml}
         ${matchReasonsHtml(item.reasons, game, state.answers)}
+        ${safetyHtml(safety)}
         ${cautionHtml(notes)}
         ${cta}
       </div>

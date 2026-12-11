@@ -20,7 +20,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "가족과 짧게 한 판씩 달리는 카트 놀이예요.",
     "cautions": [
@@ -56,7 +58,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "마리오가 모자를 던지며 넓은 나라들을 돌아다니는 3D 모험이에요. 둘이 하면 한 명은 모자를 맡아요.",
     "cautions": [
@@ -89,7 +93,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "마리오가 옆으로 뛰어가는 모험이에요. 꽃의 힘으로 길이 갑자기 바뀌어요.",
     "cautions": [],
@@ -118,7 +124,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "옆으로 달리는 고전 마리오예요. 키노피코 같은 쉬운 캐릭터를 고르면 어린아이도 덜 떨어져요.",
     "cautions": [],
@@ -146,7 +154,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "카메라가 알아서 따라오는 3D 마리오예요. 고양이 옷을 입고 벽을 타며 4명까지 같이 해요.",
     "cautions": [],
@@ -174,7 +184,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "작은 별들을 뛰어다니는 우주 마리오 두 편이 들어 있어요. 둘째는 화면을 가리켜 별을 모으며 도와요.",
     "cautions": [],
@@ -202,7 +214,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "마리오 코스를 직접 만들고, 다른 사람이 만든 코스를 하는 놀이예요.",
     "cautions": [
@@ -234,7 +248,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "보드판을 돌며 짧은 미니게임으로 겨루는 가족 파티예요.",
     "cautions": [
@@ -266,7 +282,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "예전 마리오 파티의 인기 보드와 미니게임을 버튼 조작으로 모은 파티예요.",
     "cautions": [],
@@ -294,7 +312,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "조이콘을 하나씩 들고 흔들며 겨루는 미니게임 파티예요.",
     "cautions": [
@@ -326,7 +346,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "마리오 친구들과 테니스로 겨뤄요. 조이콘을 휘두르는 모드도 있어요.",
     "cautions": [],
@@ -354,7 +376,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "차례대로 치는 골프와 다 같이 뛰어다니는 스피드 골프가 있어요.",
     "cautions": [],
@@ -382,7 +406,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "몸싸움이 허용되는 마리오 축구예요. 한 판이 짧아요.",
     "cautions": [],
@@ -410,7 +436,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "차례대로 공격하는 마리오 RPG예요. 버튼 타이밍만 맞추면 돼서 조작이 쉬워요.",
     "cautions": [],
@@ -438,7 +466,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "종이로 된 마리오가 무대 위에서 차례대로 싸우는 RPG예요. 대사가 많아요.",
     "cautions": [],
@@ -466,7 +496,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "종이 세계를 다니며 고리 퍼즐로 싸우는 마리오 모험이에요.",
     "cautions": [],
@@ -494,7 +526,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "마리오와 루이지가 섬을 이어 가며 함께 싸우는 RPG예요.",
     "cautions": [],
@@ -522,7 +556,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "피치 공주가 극장 무대마다 옷을 바꿔 입고 새 역할을 하는 모험이에요.",
     "cautions": [],
@@ -550,7 +586,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "열쇠를 들고 문까지 가는 길을 찾는 퍼즐 마리오예요. 한 판이 짧아요.",
     "cautions": [],
@@ -578,7 +616,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "루이지가 청소기로 유령을 빨아들이며 호텔을 한 층씩 올라가요. 둘째는 끈적이 루이지로 같이 해요.",
     "cautions": [
@@ -610,7 +650,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "루이지가 여러 저택을 미션 단위로 돌며 유령을 잡는 모험이에요.",
     "cautions": [
@@ -642,7 +684,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "점프를 못 하는 키노피오가 작은 상자 같은 무대를 돌려 보며 길을 찾는 퍼즐이에요.",
     "cautions": [],
@@ -670,7 +714,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "요시가 알을 던지며 천천히 나아가는 모험이에요. 날개로 떠 있을 수도 있어요.",
     "cautions": [],
@@ -699,7 +745,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "칸을 따라 움직이며 차례대로 싸우는 전략 게임이에요. 생각을 많이 해야 해요.",
     "cautions": [
@@ -731,7 +779,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "행성을 돌아다니며 차례대로 싸우는 전략 모험이에요. 1편보다 자유롭게 움직여요.",
     "cautions": [
@@ -763,7 +813,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "동그란 커비가 길을 삼키며 앞으로 가는 모험이에요. 떨어져도 그 자리에서 다시 시작돼요.",
     "cautions": [
@@ -796,7 +848,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "적을 친구로 만들어 4명이 함께 옆으로 나아가는 커비예요. 어려운 곳이 거의 없어요.",
     "cautions": [],
@@ -824,7 +878,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "4명까지 같이 하는 옆으로 가는 커비 모험이에요. 떨어져도 친구가 구해 줘요.",
     "cautions": [],
@@ -852,7 +908,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "커비끼리 짧게 한 판씩 붙어 노는 놀이예요. 맞으면 통통 튀어요.",
     "cautions": [],
@@ -881,7 +939,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "커비가 데굴데굴 굴러 딸기를 먹으며 몸집을 키우는 짧은 경주 파티예요.",
     "cautions": [],
@@ -909,7 +969,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "동키콩이 정글을 옆으로 달리는 모험이에요. 쉬운 모드가 있지만 원래는 꽤 어려워요.",
     "cautions": [],
@@ -937,7 +999,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "얼어붙은 섬을 되찾는 옆으로 가는 동키콩이에요. 펑키 모드를 고르면 덜 어려워요.",
     "cautions": [],
@@ -965,7 +1029,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "넓은 들판을 마음대로 오르고 날아다니며 길을 만드는 탐험이에요.",
     "cautions": [
@@ -997,7 +1063,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "물건을 붙여 탈것과 장치를 만들며 하늘·땅·지하를 탐험하는 젤다예요.",
     "cautions": [
@@ -1029,7 +1097,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "장난감 같은 섬을 돌며 던전 퍼즐을 푸는 위에서 보는 젤다예요.",
     "cautions": [],
@@ -1057,7 +1127,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "젤다 공주가 물건을 복사해 길을 만들며 퍼즐을 푸는 탐험이에요.",
     "cautions": [],
@@ -1086,7 +1158,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "하늘 섬에서 내려가 칼을 휘두르는 방향으로 싸우는 젤다예요. 버튼으로도 할 수 있어요.",
     "cautions": [],
@@ -1114,7 +1188,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "작은 피크민들을 던지고 이끌며 보물을 모으는 탐험이에요. 하루 단위로 끊겨요.",
     "cautions": [
@@ -1147,7 +1223,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "세 명의 대원과 피크민으로 과일을 모으는 탐험이에요. 둘이 같이 할 수 있어요.",
     "cautions": [
@@ -1179,7 +1257,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "피크민 첫 두 편을 담았어요. 1편은 날짜 제한이 있어서 조금 서둘러야 해요.",
     "cautions": [],
@@ -1207,7 +1287,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "싸우지 않고, 섬을 가꾸고 주민을 만나는 생활 놀이예요.",
     "cautions": [
@@ -1240,7 +1322,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "닌텐도 캐릭터들이 무대 밖으로 밀어내며 겨루는 대전이에요. 한 판이 짧아요.",
     "cautions": [
@@ -1272,7 +1356,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "core"
     },
     "kind": "잉크로 바닥을 칠해 영역을 넓히는 팀 놀이예요.",
     "cautions": [
@@ -1305,7 +1391,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "링을 밀고 당기며 몸을 움직이는 운동 모험이에요.",
     "cautions": [
@@ -1337,7 +1425,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "조이콘을 움직여 볼링이나 테니스처럼 짧게 하는 스포츠예요.",
     "cautions": [
@@ -1370,7 +1460,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["party"]
+      "coop_types": ["party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "화면보다 서로 얼굴을 보며 하는 몸풀기 파티 게임이에요. 많을수록 재미있어요.",
     "cautions": [
@@ -1402,7 +1494,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "몇 초짜리 엉뚱한 동작을 따라 하는 몸으로 노는 미니게임 모음이에요.",
     "cautions": [],
@@ -1430,7 +1524,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "몇 초 안에 끝나는 엉뚱한 미니게임을 버튼으로 연달아 하는 게임이에요.",
     "cautions": [],
@@ -1458,7 +1554,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "가족 얼굴로 만든 캐릭터들이 모험하는 RPG예요. 싸움은 거의 자동으로 진행돼요.",
     "cautions": [],
@@ -1486,7 +1584,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "가족과 친구를 닮은 캐릭터가 섬에서 사는 모습을 지켜보고 돌봐 주는 생활 게임이에요.",
     "cautions": [],
@@ -1514,7 +1614,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "계산·기억 문제를 매일 몇 분씩 푸는 두뇌 훈련이에요. 화면에 손가락으로 답을 써요.",
     "cautions": [],
@@ -1542,7 +1644,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "그림 맞히기·기억·계산 문제로 가족끼리 짧게 겨루는 두뇌 게임이에요. 난이도를 따로 정할 수 있어요.",
     "cautions": [],
@@ -1570,7 +1674,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "블록을 이어 직접 게임을 만들며 코딩 원리를 배우는 프로그램이에요.",
     "cautions": [],
@@ -1598,7 +1704,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "박자에 맞춰 버튼 하나를 누르는 엉뚱한 리듬 미니게임 모음이에요.",
     "cautions": [],
@@ -1625,7 +1733,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "종이 캐릭터끼리 서로 몸을 오려 모양을 맞추는 협동 퍼즐이에요. 둘이 할 때 제일 재미있어요.",
     "cautions": [],
@@ -1653,7 +1763,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "넓은 길을 다니며 포켓몬을 만나고 모으는 모험이에요.",
     "cautions": [
@@ -1685,7 +1797,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "체육관을 차례로 도전하며 포켓몬을 키우는 정통 포켓몬이에요.",
     "cautions": [],
@@ -1713,7 +1827,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "공을 던져 포켓몬을 만나고 같이 길을 가는 놀이예요. 둘째가 들어와 같이 던질 수 있어요.",
     "cautions": [
@@ -1745,7 +1861,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "예전 신오 지방 이야기를 귀여운 그림으로 다시 만든 정통 포켓몬이에요.",
     "cautions": [],
@@ -1773,7 +1891,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "옛날 들판에서 몰래 다가가 포켓몬을 잡고 도감을 채우는 탐험이에요.",
     "cautions": [],
@@ -1801,7 +1921,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "도시를 돌아다니며 실시간으로 포켓몬 배틀을 하는 포켓몬이에요.",
     "cautions": [],
@@ -1829,7 +1951,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "정해진 길을 타고 가며 포켓몬 사진을 찍는 놀이예요. 싸움이 없어요.",
     "cautions": [],
@@ -1857,7 +1981,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "말하는 피카츄와 사건을 조사하는 추리 게임이에요. 읽을 글이 많아요.",
     "cautions": [],
@@ -1885,7 +2011,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "스위치 2에서 짧게 한 판씩 달리는 카트 놀이예요. 코스 사이를 이어 달리는 넓은 세계도 있어요.",
     "cautions": [
@@ -1897,7 +2025,8 @@
       }
     ],
     "popular": true,
-    "price_krw": 89800
+    "price_krw": 89800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "donkey_kong_bananza",
@@ -1920,7 +2049,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "스위치 2에서 주먹으로 길을 내며 탐험하는 놀이예요. 부모가 옆에서 도와줄 수 있어요.",
     "cautions": [
@@ -1952,12 +2083,15 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "커비가 별 모양 탈것을 타고 버튼 두 개로 달리는 경주예요. 한 판이 짧아요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 79800
+    "price_krw": 79800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "switch2_welcome_tour",
@@ -1980,7 +2114,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "스위치 2의 기능을 짧은 체험과 퀴즈로 알아보는 안내 게임이에요.",
     "cautions": [],
@@ -2008,12 +2144,15 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "스위치 2에서 마리오 친구들과 테니스로 겨뤄요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 79800
+    "price_krw": 79800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "yoshi_mysterious_book",
@@ -2036,7 +2175,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "그림책 속 생물들의 힘을 빌려 무대를 탐험하는 요시 모험이에요. 서두를 필요가 없어요.",
     "cautions": [
@@ -2068,12 +2209,14 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "메타몽이 포켓몬의 기술을 배워 땅을 고르고 집을 지으며 살 곳을 되살리는 생활 게임이에요. 싸움이 없어요.",
     "cautions": [],
     "popular": true,
-    "verify": ["co"]
+    "verify": ["co", "spend", "online"]
   },
   {
     "id": "splatoon_raiders",
@@ -2096,7 +2239,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "잉크 무기를 모으며 탐험 지역을 공략하는 스플래툰 모험이에요.",
     "cautions": [
@@ -2105,7 +2250,8 @@
       }
     ],
     "popular": true,
-    "price_krw": 64800
+    "price_krw": 64800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "switch_sports_resort",
@@ -2128,7 +2274,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "섬을 돌아다니며 양궁·탁구·농구 같은 종목을 조이콘을 움직여 하는 스포츠 모음이에요.",
     "cautions": [
@@ -2137,7 +2285,8 @@
       }
     ],
     "popular": true,
-    "price_krw": 59800
+    "price_krw": 59800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "star_fox",
@@ -2160,12 +2309,15 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "우주 비행기를 타고 정해진 길을 날며 적을 쏘는 슈팅이에요. 둘이 하면 한 명은 조종, 한 명은 조준해요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 54800
+    "price_krw": 54800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "zelda_ocarina",
@@ -2188,7 +2340,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "스위치 2로 새로 만든 고전 젤다예요. 던전 퍼즐을 풀며 시간을 오가요.",
     "cautions": [
@@ -2220,7 +2374,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "ongoing",
+      "online": "optional"
     },
     "kind": "블록을 캐고 쌓아 무엇이든 만드는 게임이에요. 크리에이티브 모드에서는 몬스터 없이 만들기만 해요.",
     "cautions": [
@@ -2252,7 +2408,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "마인크래프트 세계에서 위에서 내려다보며 몬스터를 물리치는 모험이에요. 4명까지 같이 해요.",
     "cautions": [],
@@ -2280,12 +2438,15 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "넓어진 마인크래프트 세계를 돌며 몬스터를 물리치는 모험 2편이에요. 한 화면에서 4명까지 해요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 34800
+    "price_krw": 34800,
+    "verify": ["spend", "online"]
   },
   {
     "id": "overcooked",
@@ -2308,7 +2469,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "정신없는 주방에서 손발을 맞춰 요리를 내는 협동 게임이에요. 1·2편이 다 들어 있어요.",
     "cautions": [
@@ -2340,7 +2503,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "가구를 들어 트럭에 싣는 이삿짐 협동 게임이에요. 창문 밖으로 던져도 돼요.",
     "cautions": [],
@@ -2368,7 +2533,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "여러 세계를 오가며 이삿짐을 나르는 협동 게임 2편이에요.",
     "cautions": [],
@@ -2396,7 +2563,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "실로 이어진 털실 인형 둘이 서로 당기고 매달리며 길을 찾는 협동 퍼즐이에요.",
     "cautions": [],
@@ -2424,7 +2593,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["helper"]
+      "coop_types": ["helper"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "인형이 된 부부가 둘이서만 할 수 있는 협동 모험이에요. 장마다 놀이 방식이 바뀌어요.",
     "cautions": [
@@ -2456,7 +2627,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "흐물흐물한 인형을 움직여 물건을 잡고 오르며 길을 찾는 물리 퍼즐이에요. 넘어지는 게 웃겨요.",
     "cautions": [],
@@ -2484,7 +2657,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "말썽꾸러기 거위가 되어 마을 사람들에게 장난을 치는 퍼즐이에요.",
     "cautions": [],
@@ -2512,7 +2687,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "ongoing",
+      "online": "optional"
     },
     "kind": "화면 속 댄서를 따라 춤추는 한 곡짜리 댄스 게임이에요.",
     "cautions": [
@@ -2544,7 +2721,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "옆으로 빠르게 달리는 고전 소닉을 4명까지 같이 하는 모험이에요.",
     "cautions": [],
@@ -2572,7 +2751,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "우주 놀이공원을 소닉이 빠르게 달리는 모험이에요. 떨어지면 다시 이어 주는 기능이 있어요.",
     "cautions": [],
@@ -2600,7 +2781,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "넓은 섬을 자유롭게 달리며 수수께끼를 푸는 3D 소닉이에요.",
     "cautions": [],
@@ -2628,7 +2811,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "소닉과 섀도우가 2D·3D 코스를 번갈아 달리는 모험이에요.",
     "cautions": [],
@@ -2656,7 +2841,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "스위치 2에서 소닉 친구들과 차를 타고 달리는 카트 레이싱이에요.",
     "cautions": [],
@@ -2684,7 +2871,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "셋이 한 팀이 되어 서로 밀어 주며 달리는 소닉 카트 레이싱이에요.",
     "cautions": [],
@@ -2712,7 +2901,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "레고로 만든 호그와트에서 마법으로 물건을 부수고 조립하는 모험이에요. 해리 포터 일곱 권 이야기가 다 들어 있어요.",
     "cautions": [],
@@ -2740,12 +2931,15 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "레고 미니피겨로 보드판을 돌며 미니게임을 겨루는 파티 게임이에요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 49500
+    "price_krw": 49500,
+    "verify": ["spend", "online"]
   },
   {
     "id": "lego_voyagers",
@@ -2768,7 +2962,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["helper"]
+      "coop_types": ["helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "레고 블록 둘이 서로 붙잡고 조립하며 길을 여는 2인 협동 퍼즐이에요. 글이 없어요.",
     "cautions": [
@@ -2800,7 +2996,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "레고 무비 2 세계를 돌며 블록을 모아 조립하는 모험이에요.",
     "cautions": [],
@@ -2828,7 +3026,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "레고로 된 마블 영웅들을 바꿔 가며 악당을 막는 모험이에요. 영웅이 아주 많이 나와요.",
     "cautions": [],
@@ -2856,7 +3056,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "레고 블록으로 땅과 건물을 마음대로 만드는 열린 세계예요.",
     "cautions": [],
@@ -2884,12 +3086,15 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "폭탄을 놓아 벽을 부수고 상대를 맞히는 짧은 대전이에요. 4명이 한 화면에서 해요.",
     "cautions": [],
     "popular": true,
-    "price_krw": 61500
+    "price_krw": 61500,
+    "verify": ["spend", "online"]
   },
   {
     "id": "puyo_tetris_2",
@@ -2912,7 +3117,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "뿌요뿌요와 테트리스로 가족끼리 겨루는 퍼즐 대전이에요.",
     "cautions": [],
@@ -2940,7 +3147,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "ongoing",
+      "online": "optional"
     },
     "kind": "노래에 맞춰 북을 두드리는 리듬 게임이에요. 쉬운 난이도는 어린아이도 따라 해요.",
     "cautions": [
@@ -2972,7 +3181,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "미키와 친구들이 섬을 뛰어다니며 길을 넓혀 가는 모험이에요. 적을 공격하지 않고 피하기만 해요.",
     "cautions": [],
@@ -3000,7 +3211,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "산리오 친구들과 섬을 꾸미고 선물을 주고받는 생활 모험이에요.",
     "cautions": [],
@@ -3029,7 +3242,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "팩맨이 3D 세계를 뛰어다니는 모험이에요.",
     "cautions": [],
@@ -3057,7 +3272,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "말랑한 슬라임을 빨아들여 농장에서 키우는 1인칭 목장 게임이에요.",
     "cautions": [],
@@ -3085,7 +3302,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "시골 목장에서 농사짓고 동물을 키우며 여러 해를 사는 생활 게임이에요.",
     "cautions": [],
@@ -3113,7 +3332,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "차례대로 싸우는 고전 RPG 두 편을 새로 만들었어요. 대사가 많아요.",
     "cautions": [],
@@ -3141,7 +3362,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "음악에 맞춰 조이콘을 쥐고 펀치를 내미는 운동 게임이에요. 상대와 싸우지는 않아요.",
     "cautions": [],
@@ -3168,7 +3391,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "action",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "낮에는 바다에서 물고기를 잡고 밤에는 초밥집을 운영하는 게임이에요.",
     "cautions": [
@@ -3200,7 +3425,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "공을 굴려 물건을 붙이며 점점 크게 만드는 엉뚱한 게임이에요. 한 판이 짧아요.",
     "cautions": [],
@@ -3229,7 +3456,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "ongoing",
+      "online": "core"
     },
     "kind": "젤리 같은 캐릭터들이 장애물 코스를 넘어지며 통과하는 짧은 대결이에요.",
     "cautions": [
@@ -3264,7 +3493,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "뽀로로 친구들과 달리기·공 던지기 같은 짧은 운동회 종목을 하는 게임이에요.",
     "cautions": [],
@@ -3293,7 +3524,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "블루이네 집과 동네를 돌아다니며 애니메이션 속 놀이를 하는 게임이에요.",
     "cautions": [
@@ -3325,7 +3558,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "퍼피 구조대가 공룡 섬에서 탈것을 바꿔 타며 구조 임무를 하는 모험이에요.",
     "cautions": [],
@@ -3354,7 +3589,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "짱구가 시골 탄광마을에서 곤충을 잡고 밭을 가꾸며 여름을 보내는 생활 모험이에요.",
     "cautions": [],
@@ -3382,7 +3619,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "짱구가 시골에서 곤충 채집·낚시를 하며 일주일을 보내는 여름 방학 게임이에요.",
     "cautions": [],
@@ -3410,7 +3649,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "진구가 농사짓고 동물을 키우며 마을 사람들과 지내는 목장 생활 게임이에요.",
     "cautions": [],
@@ -3438,7 +3679,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "다마고치 손님에게 가게 일을 해 주는 짧은 미니게임 모음이에요.",
     "cautions": [],
@@ -3467,7 +3710,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "산리오 친구들과 보드판을 돌며 쉬운 미니게임을 같이 하는 파티예요. 겨루기보다 협동이 많아요.",
     "cautions": [],
@@ -3495,7 +3740,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "ongoing",
+      "online": "none"
     },
     "kind": "화면을 손가락으로 문질러 같은 그림을 모으는 포켓몬 카페 퍼즐이에요.",
     "cautions": [
@@ -3525,7 +3772,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "짧은 두뇌 퍼즐을 풀어 포켓몬 인형을 만들고 방을 꾸미는 게임이에요.",
     "cautions": [
@@ -3533,7 +3782,8 @@
         "text": "추가 퍼즐은 유료로 사는 방식이에요."
       }
     ],
-    "price_krw": 15000
+    "price_krw": 15000,
+    "verify": ["spend", "online"]
   },
   {
     "id": "bluey_gold_pen",
@@ -3556,7 +3806,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "블루이와 빙고가 손으로 그린 세계를 위에서 내려다보며 물건을 모으는 모험이에요.",
     "cautions": [
@@ -3587,7 +3839,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "아기 공룡들이 정글을 탐험하고 경주도 하는 유아용 모험이에요.",
     "cautions": [],
@@ -3615,7 +3869,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "스머프가 꿈속 세계를 뛰어다니는 3D 모험이에요.",
     "cautions": [],
@@ -3643,7 +3899,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "산리오 캐릭터마다 다른 마법을 쓰며 술래를 피하는 술래잡기예요. 한 판이 짧아요.",
     "cautions": [],
@@ -3670,7 +3928,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "작은 UFO가 집게로 물건을 옮기는 짧은 미션 모음이에요. 둘이 같이 할 수 있어요.",
     "cautions": [],
@@ -3697,7 +3957,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "사장님 아들이 되어 사무실 물건을 옮기는 퍼즐이에요. 부숴도 되고 조심해도 돼요.",
     "cautions": [],
@@ -3724,7 +3986,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "색이 사라진 세상을 붓으로 칠하며 다니는 색칠 모험이에요. 둘째는 붓을 같이 들 수 있어요.",
     "cautions": [
@@ -3755,7 +4019,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "흑백 세상을 여행하며 사진을 찍어 사람들의 부탁을 들어주는 모험이에요.",
     "cautions": [],
@@ -3782,7 +4048,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "dlc",
+      "online": "none"
     },
     "kind": "농사지은 것을 장터에서 팔며 마을을 살리는 목장 생활 게임이에요.",
     "cautions": [],
@@ -3809,7 +4077,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "디즈니 캐릭터들이 사는 마을에서 카페를 운영하고 옷을 꾸미는 생활 게임이에요.",
     "cautions": [],
@@ -3837,7 +4107,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "물 위를 눌러 알록달록한 집을 쌓아 마을을 만드는 장난감 같은 게임이에요. 목표도 글도 없어요.",
     "cautions": [],
@@ -3864,7 +4136,9 @@
     "session_shape": "stage",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "몸에서 상자를 뽑아 다리를 놓고 길을 만드는 짧은 퍼즐이에요. 둘이 하는 모드도 있어요.",
     "cautions": [],
@@ -3891,7 +4165,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "육각형 땅 조각을 이어 붙여 숲과 마을을 넓혀 가는 차분한 퍼즐이에요.",
     "cautions": [],
@@ -3918,7 +4194,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "집과 건물 사이에 길을 그려 차가 막히지 않게 하는 퍼즐이에요.",
     "cautions": [],
@@ -3945,7 +4223,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "음악과 빛이 함께 움직이는 테트리스예요. 편하게 하는 모드가 있어요.",
     "cautions": [],
@@ -3972,7 +4252,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "숫자 힌트를 보고 칸을 칠해 그림을 완성하는 네모로직 퍼즐이에요.",
     "cautions": [],
@@ -3999,7 +4281,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper"]
+      "coop_types": ["solo", "helper"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "조이콘을 쥐고 제자리에서 뛰며 줄넘기를 하는 무료 운동 게임이에요.",
     "cautions": []
@@ -4025,7 +4309,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo"]
+      "coop_types": ["solo"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "미키와 함께 춤·복싱 동작으로 몸을 움직이는 운동 게임이에요.",
     "cautions": [],
@@ -4052,7 +4338,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "늘어나는 팔로 펀치를 날리는 대전이에요. 조이콘을 휘두르거나 버튼으로 해요.",
     "cautions": [],
@@ -4079,11 +4367,14 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "가필드와 친구들이 달리는 쉬운 카트 레이싱이에요.",
     "cautions": [],
-    "price_krw": 25000
+    "price_krw": 25000,
+    "verify": ["spend", "online"]
   },
   {
     "id": "rabbids_party_of_legends",
@@ -4106,11 +4397,14 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "엉뚱한 래비드들과 짧은 미니게임으로 겨루는 파티 게임이에요.",
     "cautions": [],
-    "price_krw": 45500
+    "price_krw": 45500,
+    "verify": ["spend", "online"]
   },
   {
     "id": "monopoly",
@@ -4133,7 +4427,9 @@
     "session_shape": "open_ended",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "optional"
     },
     "kind": "보드게임 모노폴리를 화면에서 하는 게임이에요. 땅을 사고 통행료를 받아요.",
     "cautions": [
@@ -4164,7 +4460,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "strict",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "dlc",
+      "online": "optional"
     },
     "kind": "카드게임 우노를 가족이 한 화면에서 하는 게임이에요.",
     "cautions": [],
@@ -4191,7 +4489,9 @@
     "session_shape": "short_match",
     "mom_control": {
       "violence_level": "cartoon",
-      "coop_types": ["solo", "helper", "party"]
+      "coop_types": ["solo", "helper", "party"],
+      "spend": "none",
+      "online": "none"
     },
     "kind": "고전 팩맨 게임 14개를 모은 오락실 컬렉션이에요. 한 판이 짧아요.",
     "cautions": [],
