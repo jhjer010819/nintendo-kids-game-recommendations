@@ -494,7 +494,7 @@ export function safetyIndex(game, answers) {
     const level = chosen ? "ok" : raw;
     const [short, base] = item.text[raw];
     const detail = chosen ? `${base} 고르신 조건 안이에요.` : base;
-    return { key: item.key, label: item.label, level, short, detail };
+    return { key: item.key, label: item.label, level, raw, short, detail };
   });
   return {
     safe: items.filter((i) => i.level === "safe").length,
