@@ -70,35 +70,43 @@ npm run preview -- --host 127.0.0.1 --port 5173
   .github/workflows/deploy-pages.yml
 ```
 
-## games.json에 타이틀 추가하기
+## 게임 데이터 (`public/data/games.json`)
 
-`public/data/games.json`은 배열입니다. 객체를 하나 더 넣으면 됩니다. `main`에 푸시하면 Pages가 자동 갱신됩니다.
+`games.json`은 직접 고치지 않고 생성합니다.
+
+```bash
+npm run pool         # 후보(scripts/game-pool/candidates.mjs)를 한국 닌텐도 카탈로그·eShop과 대조 → docs/game-pool/
+npm run build:games  # pool.json + 게임별 값(scripts/game-pool/tags.mjs) → public/data/games.json
+npm test
+```
+
+- 게임을 더하거나 빼려면 `candidates.mjs`에 후보를, `tags.mjs`에 값을 적습니다. 값 기준은 `docs/game-pool/RUBRIC.md`.
+- 선정 기준과 전체 목록은 `docs/game-pool/README.md`.
+- 기기 호환·국내 등급·한국어 지원·정가는 카탈로그에서 가져오므로 손으로 적지 않습니다.
 
 | 필드 | 설명 |
 |------|------|
-| `id` | 영문 고유 ID |
-| `title` | 한국어 표시 제목 |
-| `min_age` / `max_age` | 권장 만 나이 |
-| `reading_level` | `0` 거의 불필요 · `1` 기초 · `2` 중급+ |
+| `id` / `title` / `store_title` | 영문 ID / 카드 표시 제목 / 한국 샵 등록 제목 |
+| `min_age` / `max_age` | 권장 만 나이 (국내 12세 등급은 최소 12) |
+| `reading_level` | `0` 거의 불필요 · `1` 기초 · `2` 대사 이해 필요 |
 | `control_difficulty` | `"쉬움"` \| `"보통"` \| `"어려움"` |
 | `frustration_friendly` | 실패해도 부담 적으면 `true` |
-| `requires_motion` | 모션 필수면 `true` (Lite에서 제외) |
+| `requires_motion` | 조이콘을 들고 움직여야만 하면 `true` |
 | `switch_1_supported` / `switch_2_supported` / `lite_ok` | 기기 호환 |
-| `switch_2_native` | (선택) 스위치 2 에디션처럼 스위치 2용으로 나온 타이틀이면 `true`. 없으면 스위치 2 전용(`switch_1_supported: false`)만 해당 |
-| `characters` | 예: `["마리오","mario"]` — 매칭용 키워드 |
-| `play_styles` | `"decorating"` \| `"adventure"` \| `"sports"` \| `"puzzle"` \| `"body"` |
-| `session_shape` | `"short_match"` 짧은 판 · `"stage"` 스테이지 · `"open_ended"` 자유 진행 |
-| `mom_control.violence_level` | `"strict"` 싸움 없음 · `"cartoon"` 통통 튕김 · `"action"` 칼·무기 (피 없음) |
-| `mom_control.save_type` | 결과 카드에만 보이는 저장 설명. 점수에는 쓰지 않음 |
-| `mom_control.save_style` | 예전 필드. 점수에 쓰지 않음 |
-| `mom_control.coop_types` | `["solo","helper","party"]` 일부 |
-| `mom_control.*` 표시 문자열 | 엄마 안심 지수에 그대로 노출 |
-| `kind` | 결과 카드의 "어떤 게임인지" 한두 문장 (부모 말투). 비면 `summary` 사용 |
-| `cautions` | 결과 카드 주의 문구 목록. `{ "text": "...", "when": { "control": ["beginner","average"] } }` — `when`은 위저드 답(키 → 값 목록)이 맞을 때만 표시, 없으면 항상 후보 |
-| `guide_slug` | (선택) `games/<slug>.html` 부모 가이드가 있으면 그 slug. 카드에 가이드 링크가 붙음 |
-| `summary` / `badge` / `image_emoji` | 카드 요약·뱃지·이모지 |
-
-시드 데이터는 14개입니다. 게임별 문구는 모두 `games.json`에 있으므로 타이틀을 늘려도 `js/app.js`는 고치지 않습니다.
+| `switch_2_native` | 스위치 2 전용이거나 스위치 2 에디션이 있으면 `true` |
+| `korean` | 한국어 지원 (`null`은 카탈로그에 표기 없음) |
+| `rating` | 국내 심의 등급 |
+| `popular` | 유명작(A) 여부. 점수가 같을 때 앞에 둠 |
+| `characters` | 매칭용 캐릭터 이름 |
+| `play_styles` | `decorating` · `adventure` · `sports` · `puzzle` · `body` (+ 아직 위저드에 없는 `music` · `creative` · `racing`) |
+| `session_shape` | `short_match` 짧은 판 · `stage` 스테이지 · `open_ended` 자유 진행 |
+| `mom_control.violence_level` | `strict` 싸움 없음 · `cartoon` 통통 튕김 · `action` 칼·무기 |
+| `mom_control.coop_types` | `solo` · `helper` (부모가 2P로 도움) · `party` (3~4명 한 화면) |
+| `kind` | 결과 카드의 "어떤 게임인지" |
+| `cautions` | 카드 주의 문구. `{ "text": "...", "when": { "control": ["beginner"] } }` |
+| `guide_slug` | 부모 가이드 페이지가 있으면 그 slug |
+| `price_krw` | 한국 eShop 정가 |
+| `verify` | 아직 1차 출처로 확인하지 못한 값 (보수적으로 적어 둠) |
 
 ## 매칭 요약
 

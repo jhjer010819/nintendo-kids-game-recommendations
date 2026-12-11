@@ -9,7 +9,8 @@
  * Left out on purpose (decided 2026-12): Fortnite, TETRIS 99, Disney Speedstorm,
  * Drag x Drive (online-only or pay-to-play), Hogwarts Legacy, Metroid Dread,
  * Epic Mickey: Rebrushed (12+ combat or tension), Cuphead (very hard),
- * Mario Kart Live (needs the kart kit).
+ * Mario Kart Live (needs the kart kit), Toy Story: Retro Roundup (mixed
+ * reviews, hard retro platforming).
  *
  * Run `node scripts/game-pool/build-pool.mjs` to check every entry against the Korean
  * catalog (rating, language, eShop sale status) and write docs/game-pool/.
@@ -147,7 +148,6 @@ export const CANDIDATES = [
   { tier: "B", group: "빈칸: 유아·저연령", title: "기간토사우루스 더 게임 (Gigantosaurus The Game)" },
   { tier: "B", group: "빈칸: 유아·저연령", title: "The Smurfs - Dreams" },
   { tier: "B", group: "빈칸: 유아·저연령", title: "산리오캐릭터즈 마법 술래잡기" },
-  { tier: "B", group: "빈칸: 유아·저연령", title: "Disney/Pixar Toy Story: Retro Roundup!" },
   { tier: "B", group: "빈칸: 싸움 없음", title: "열일하는 UFO", note: "닌텐도. 집게로 옮기는 짧은 미션" },
   { tier: "B", group: "빈칸: 싸움 없음", title: "Good Job!", note: "닌텐도. 사무실 퍼즐" },
   { tier: "B", group: "빈칸: 싸움 없음", title: "Chicory: A Colorful Tale", note: "색칠 모험" },

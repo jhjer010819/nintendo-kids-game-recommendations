@@ -3,7 +3,7 @@
  * Run: npm test
  */
 import { existsSync } from "node:fs";
-import { matchGames, softScore, MAX_REASONS, MIN_MATCH_PCT } from "../js/matching.js";
+import { matchGames, hardFilter, softScore, MAX_REASONS, MIN_MATCH_PCT } from "../js/matching.js";
 import games from "../public/data/games.json" with { type: "json" };
 
 const ANSWER_KEYS = new Set([
@@ -124,6 +124,7 @@ assert(openWhenOpen.score - shortWhenOpen.score < 2, "shorter games are not trea
 const exclusives = games.filter((game) => game.switch_1_supported === false);
 const wide = {
   ...base,
+  age: "11+",
   violence: "action",
   session_shape: "open_ended",
   coop_mode: ["solo", "helper", "party"],
@@ -131,7 +132,10 @@ const wide = {
   characters: ["mario"],
 };
 assert(matchGames(exclusives, { ...wide, hardware: "switch1" }).length === 0, "Switch 1 hides Switch 2 exclusives");
-assert(matchGames(exclusives, { ...wide, hardware: "switch2" }).length === exclusives.length, "Switch 2 keeps its exclusives");
+assert(
+  exclusives.every((game) => hardFilter(game, { ...wide, hardware: "switch2" }).ok),
+  "Switch 2 keeps its exclusives",
+);
 
 const neither = shell({
   id: "neither",

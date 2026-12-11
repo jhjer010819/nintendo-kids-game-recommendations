@@ -530,6 +530,16 @@ function cautionNotes(game, answers) {
   if (isAboveAgeBand(game, answers)) {
     notes.push(`권장 나이(만 ${game.min_age}세)보다 조금 어려요. 처음에는 옆에서 같이 해 주세요.`);
   }
+  if (String(game.rating || "").startsWith("12")) {
+    notes.push("국내 12세 이용가예요. 전투 장면이 있는지 먼저 같이 봐 주세요.");
+  }
+  if (game.korean === false) {
+    notes.push(
+      (game.reading_level ?? 0) > 0
+        ? "한국어를 지원하지 않아 메뉴와 글이 영어로 나와요."
+        : "한국어를 지원하지 않지만, 글을 몰라도 하기 쉬운 게임이에요.",
+    );
+  }
   if (game.requires_motion) {
     notes.push("조이콘을 움직여야 해서, 테이블에 내려놓고 하기는 어려워요.");
   }

@@ -149,12 +149,20 @@ export function softScore(game, a) {
   const minAge = game.min_age ?? 0;
   const maxAge = game.max_age ?? 99;
   if (minAge <= lo && maxAge >= lo) {
-    add(WEIGHTS.age, maxAge >= Math.min(hi, lo + 2) ? 1 : 0.7);
-    reasons.push("연령 적합");
+    // A title made for much younger children is allowed but fits less well
+    // (a 4+ party game for an 11-year-old), even when its max age is open.
+    const gap = lo - minAge;
+    const aimed = gap >= 5 ? 0.75 : gap >= 3 ? 0.9 : 1;
+    const fraction = (maxAge >= Math.min(hi, lo + 2) ? 1 : 0.7) * aimed;
+    add(WEIGHTS.age, fraction);
+    if (fraction >= 0.9) reasons.push("연령 적합");
   } else if (minAge <= lo) {
     add(WEIGHTS.age, 0.4); // made for younger children
   } else if (minAge <= hi) {
-    add(WEIGHTS.age, 0.6);
+    // Old enough for part of the band: the closer to the band's start, the
+    // more credit. "11+" is treated as 11-13, so a 12+ rated title fits well.
+    const span = Math.min(hi, lo + 2) - lo + 1;
+    add(WEIGHTS.age, Math.max(0.6, 1 - 0.4 * ((minAge - lo) / span)));
   } else {
     add(WEIGHTS.age, 0.15);
   }
@@ -172,7 +180,8 @@ export function softScore(game, a) {
   const userC = CONTROL_RANK[a.control] ?? 1;
   const gameC = CONTROL_GAME[game.control_difficulty] ?? 1;
   if (userC >= gameC) {
-    add(WEIGHTS.control, 1);
+    // A child who handles free 3D cameras gets a little less from one-button games.
+    add(WEIGHTS.control, userC - gameC === 2 ? 0.85 : 1);
     reasons.push("조작 난이도 적합");
   } else {
     add(WEIGHTS.control, gameC - userC === 1 ? 0.3 : 0);
@@ -189,6 +198,8 @@ export function softScore(game, a) {
     add(WEIGHTS.frustration, 1);
     if (!game.frustration_friendly) tiebreak += 1;
   }
+  // Among equal scores, well-known titles first, instead of catalog order.
+  if (game.popular) tiebreak += 0.5;
 
   // Violence is a hard ceiling, so it adds no points. Mention it only when
   // the game is gentler than what the parent allowed.

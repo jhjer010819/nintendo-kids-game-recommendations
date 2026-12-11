@@ -2762,30 +2762,6 @@
     },
     {
       "tier": "B",
-      "group": "빈칸: 유아·저연령",
-      "title": "Disney/Pixar Toy Story: Retro Roundup!",
-      "publisher": "Atari",
-      "release": "2026-10-15",
-      "rating": "전체 이용가",
-      "korean": true,
-      "platforms": [
-        "switch1",
-        "switch2"
-      ],
-      "switch1": true,
-      "switch2_native": false,
-      "on_sale": true,
-      "price_krw": 31000,
-      "nsuids": [
-        "70010000109112",
-        "70010000109107"
-      ],
-      "note": "",
-      "pass": true,
-      "issues": []
-    },
-    {
-      "tier": "B",
       "group": "빈칸: 싸움 없음",
       "title": "열일하는 UFO",
       "publisher": "한국닌텐도",

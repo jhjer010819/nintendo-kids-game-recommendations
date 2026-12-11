@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node scripts/smoke-matching.mjs",
-    "pool": "node scripts/game-pool/build-pool.mjs"
+    "pool": "node scripts/game-pool/build-pool.mjs",
+    "build:games": "node scripts/game-pool/build-games.mjs"
   },
   "devDependencies": {
     "vite": "^6.3.5"
