@@ -575,7 +575,11 @@ function cautionNotes(game, answers) {
     notes.push("한 판이 고르신 것보다 길어질 수 있어요. 끌 시간을 미리 정해 주세요.");
   }
   const userR = READING_RANK[answers.reading] ?? 1;
-  if (userR < (game.reading_level ?? 0)) {
+  const readGap = (game.reading_level ?? 0) - userR;
+  if (readGap >= 2) {
+    // Only a picked character keeps a title this far above the reading level.
+    notes.unshift("글이 많아서 혼자서는 어려워요. 부모가 옆에서 읽어 주면서 같이 해 주세요.");
+  } else if (readGap > 0) {
     notes.push("화면에 글이 나와요. 부모가 한 줄씩 읽어 주면 진행이 쉬워요.");
   }
   if (answers.frustration === "easy_quit" && !game.frustration_friendly) {

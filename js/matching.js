@@ -9,6 +9,7 @@
  *    (violence after the ceiling, hardware other than Switch 2, no character
  *    preference) add nothing to score or max, so they don't inflate matchPct.
  * 3. Up to MAX_RESULTS titles at or above MIN_MATCH_PCT, best first.
+ *    Each picked character appears at least once (guaranteeCharacters).
  */
 
 export const READING_RANK = { none: 0, basic: 1, fluent: 2, parent: 2 };
@@ -82,24 +83,67 @@ export function isAboveAgeBand(game, answers) {
 
 export function matchGames(games, answers) {
   const scored = [];
+  const readingOnly = [];
 
   for (const game of games) {
-    if (!hardFilter(game, answers).ok) continue;
+    const filter = hardFilter(game, answers);
+    // Reading is checked last, so "reading" means every safety filter passed.
+    if (!filter.ok && filter.reason !== "reading") continue;
 
     const { score, max, reasons, tiebreak } = softScore(game, answers);
     const matchPct = max > 0 ? Math.min(100, Math.round((score / max) * 100)) : 0;
-    if (matchPct < MIN_MATCH_PCT) continue;
-
-    scored.push({ game, matchPct, score, max, tiebreak, reasons: pickReasons(reasons) });
+    const entry = { game, matchPct, score, max, tiebreak, reasons: pickReasons(reasons) };
+    if (!filter.ok) readingOnly.push(entry);
+    else if (matchPct >= MIN_MATCH_PCT) scored.push(entry);
+    else readingOnly.push(entry);
   }
 
-  scored.sort(
-    (a, b) =>
-      b.matchPct - a.matchPct ||
-      b.score / b.max - a.score / a.max ||
-      b.tiebreak - a.tiebreak,
+  scored.sort(byRank);
+  const results = scored.slice(0, MAX_RESULTS);
+  return guaranteeCharacters(results, readingOnly.concat(scored.slice(MAX_RESULTS)), answers);
+}
+
+function byRank(a, b) {
+  return (
+    b.matchPct - a.matchPct ||
+    b.score / b.max - a.score / a.max ||
+    b.tiebreak - a.tiebreak
   );
-  return scored.slice(0, MAX_RESULTS);
+}
+
+/**
+ * A character the parent picked shows up at least once, even below the
+ * match cutoff or above the child's reading level (the card then says a
+ * parent should read along). Safety filters (hardware, violence, age) still
+ * apply. The pinned title replaces the lowest result that is not the only
+ * hit for another picked character.
+ */
+function guaranteeCharacters(results, spare, answers) {
+  const keys = characterPrefs(answers.characters);
+  if (!keys.length) return results;
+
+  const hits = (entry, key) => characterHit(key, (entry.game.characters || []).map((c) => String(c).toLowerCase()));
+  const pool = [...spare].sort(byRank);
+
+  for (const key of keys) {
+    if (results.some((r) => hits(r, key))) continue;
+    const pick = pool.find((entry) => hits(entry, key) && !results.includes(entry));
+    if (!pick) continue;
+
+    const pinned = { ...pick, pinned: true };
+    if (results.length < MAX_RESULTS) {
+      results.push(pinned);
+      continue;
+    }
+    for (let i = results.length - 1; i >= 0; i -= 1) {
+      const covers = keys.filter((k) => k !== key && hits(results[i], k));
+      const sole = covers.some((k) => results.filter((r) => hits(r, k)).length === 1);
+      if (results[i].pinned || sole) continue;
+      results[i] = pinned;
+      break;
+    }
+  }
+  return results;
 }
 
 export function hardFilter(game, a) {
@@ -298,16 +342,15 @@ export const CHARACTER_GROUPS = {
   lego_minecraft: { label: "레고·마인크래프트", names: ["레고", "마인크래프트"], hint: "블록으로 만드는 레고·마인크래프트 게임을 더 봐요." },
   sonic: { label: "소닉", names: ["소닉"], hint: "빠르게 달리는 소닉이 나오는 게임을 더 봐요." },
   zelda: { label: "젤다", names: ["젤다", "링크"], hint: "링크와 젤다 공주가 나오는 탐험 게임을 더 봐요." },
-  // Kept so older links and answers still score; no longer offered.
-  animal: { label: "동물의 숲", names: ["동물주민", "animal"], hint: "" },
+  animal: { label: "동물의 숲", names: ["동물주민", "animal"], hint: "너굴과 동물 주민들이 있는 섬 생활 게임을 꼭 넣어요." },
 };
 
-/** Five characters per age band, chosen from where the catalog has titles. */
+/** Six characters per age band, chosen from where the catalog has titles. */
 export const CHARACTER_SETS = {
-  "3-4": ["mario", "kirby", "pokemon", "cartoon", "sanrio_disney"],
-  "5-7": ["mario", "kirby", "pokemon", "cartoon_school", "sonic_lego"],
-  "8-10": ["mario", "pokemon", "kirby", "lego_minecraft", "sonic"],
-  "11+": ["mario", "pokemon", "zelda", "lego_minecraft", "sonic"],
+  "3-4": ["mario", "kirby", "pokemon", "cartoon", "sanrio_disney", "animal"],
+  "5-7": ["mario", "kirby", "pokemon", "cartoon_school", "sonic_lego", "animal"],
+  "8-10": ["mario", "pokemon", "kirby", "lego_minecraft", "sonic", "animal"],
+  "11+": ["mario", "pokemon", "zelda", "lego_minecraft", "sonic", "animal"],
 };
 
 export function characterOptionsFor(ageKey) {

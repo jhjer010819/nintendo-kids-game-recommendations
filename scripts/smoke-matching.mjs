@@ -10,6 +10,7 @@ import {
   ageRange,
   CHARACTER_GROUPS,
   CHARACTER_SETS,
+  MAX_RESULTS,
   MAX_REASONS,
   MIN_MATCH_PCT,
 } from "../js/matching.js";
@@ -169,7 +170,7 @@ const readAnswers = {
   play_style: ["decorating"],
   coop_mode: ["solo"],
 };
-assert(matchGames(crossing, { ...readAnswers, reading: "none" }).length === 0, "글자 몰라요 drops Animal Crossing");
+assert(matchGames(crossing, { ...readAnswers, characters: [], reading: "none" }).length === 0, "글자 몰라요 drops Animal Crossing");
 assert(matchGames(crossing, { ...readAnswers, reading: "parent" }).length === 1, "부모가 읽어줘요 keeps Animal Crossing");
 
 const zelda = games.filter((game) => game.id === "zelda_echoes");
@@ -285,12 +286,12 @@ assert(
 // --- Character choices by age -------------------------------------------
 const pickedChar = (game, key) => softScore(game, { ...base, characters: [key] }).reasons.includes("선호 캐릭터");
 for (const [age, keys] of Object.entries(CHARACTER_SETS)) {
-  assert(keys.length === 5, `${age} offers five characters`);
+  assert(keys.length === 6, `${age} offers six characters`);
   const [lo, hi] = ageRange(age);
   for (const key of keys) {
     assert(Boolean(CHARACTER_GROUPS[key]?.label && CHARACTER_GROUPS[key]?.hint), `${key} has a label and hint`);
     const fits = games.filter((game) => game.min_age <= hi + 1 && game.max_age >= lo && pickedChar(game, key));
-    assert(fits.length >= 2, `${age} ${key} has ${fits.length} titles for that age`);
+    assert(fits.length >= (key === "animal" ? 1 : 2), `${age} ${key} has ${fits.length} titles for that age`);
   }
 }
 const byId = (id) => games.find((game) => game.id === id);
@@ -298,7 +299,23 @@ assert(pickedChar(byId("pororo_sports_day"), "cartoon"), "만화 친구들 picks
 assert(pickedChar(byId("shinchan_coal_town"), "cartoon_school"), "만화 친구들 (5-7) picks 짱구");
 assert(pickedChar(byId("zelda_echoes"), "zelda"), "젤다 picks Echoes of Wisdom");
 assert(pickedChar(byId("minecraft"), "lego_minecraft") && pickedChar(byId("lego_worlds"), "lego_minecraft"), "레고·마인크래프트 picks both");
-assert(pickedChar(byId("animal_crossing"), "animal"), "old 동물의 숲 answers still score");
+assert(pickedChar(byId("animal_crossing"), "animal"), "동물의 숲 picks Animal Crossing");
+
+// A picked character always shows up, even below the cutoff or reading level.
+for (const age of Object.keys(CHARACTER_SETS)) {
+  for (const reading of ["none", "fluent"]) {
+    for (const play_style of [["sports"], ["puzzle"], ["adventure"]]) {
+      const answers = { ...base, age, reading, violence: "strict", session_shape: "short_match", coop_mode: ["party"], play_style, characters: ["animal", "mario"] };
+      const rows = matchGames(games, answers);
+      assert(rows.some((row) => row.game.id === "animal_crossing"), `동물의 숲 shows for ${age} ${reading} ${play_style}`);
+      const marioFits = games.some((game) => hardFilter(game, answers).ok && pickedChar(game, "mario"));
+      assert(!marioFits || rows.some((row) => pickedChar(row.game, "mario")), `마리오 still shows next to 동물의 숲 (${age} ${reading} ${play_style})`);
+      assert(rows.length <= MAX_RESULTS, "pinning keeps the result cap");
+    }
+  }
+}
+const lite = { ...base, hardware: "lite", violence: "strict", characters: ["animal"] };
+assert(!matchGames([{ ...byId("animal_crossing"), lite_ok: false }], lite).length, "pinning never bypasses hardware filters");
 assert(!pickedChar(byId("sonic_superstars"), "mario"), "마리오 does not pick Sonic");
 assert(!pickedChar(byId("lego_worlds"), "sonic"), "소닉 does not pick LEGO");
 
