@@ -339,6 +339,19 @@ assert(styleHit("racing", byId("mario_kart8")) && !styleHit("racing", byId("mari
   assert(styleHit("racing", matchGames(games, picks)[0].game), "a picked style leads the results");
 }
 
+// Two picked styles share the five slots instead of favouring games tagged with both.
+for (const age of ["5-7", "8-10", "11+"]) {
+  for (const violence of ["strict", "cartoon"]) {
+    const picks = { ...base, age, violence, session_shape: "open_ended", characters: [], play_style: ["adventure", "decorating"] };
+    const rows = matchGames(games, picks);
+    const adv = rows.filter((row) => styleHit("adventure", row.game)).length;
+    const make = rows.filter((row) => styleHit("decorating", row.game)).length;
+    const onlyOne = rows.filter((row) => styleHit("adventure", row.game) !== styleHit("decorating", row.game)).length;
+    assert(adv >= 2 && make >= 2, `${age} ${violence} 모험+만들기 shows both (${adv}/${make})`);
+    assert(onlyOne >= 2, `${age} ${violence} 모험+만들기 is not all dual-tagged games`);
+  }
+}
+
 // --- Catalog fields ------------------------------------------------------
 for (const game of games) {
   assert(typeof game.kind === "string" && game.kind.trim().length > 0, `${game.id} has kind copy`);

@@ -9,7 +9,8 @@
  *    (violence after the ceiling, hardware other than Switch 2, no character
  *    preference) add nothing to score or max, so they don't inflate matchPct.
  * 3. Up to MAX_RESULTS titles at or above MIN_MATCH_PCT, best first.
- *    Each picked character appears at least once (guaranteeCharacters).
+ *    Two or more picked play styles share the slots (balanceStyles), and each
+ *    picked character appears at least once (guaranteeCharacters).
  */
 
 export const READING_RANK = { none: 0, basic: 1, fluent: 2, parent: 2 };
@@ -99,8 +100,8 @@ export function matchGames(games, answers) {
   }
 
   scored.sort(byRank);
-  const results = scored.slice(0, MAX_RESULTS);
-  return guaranteeCharacters(results, readingOnly.concat(scored.slice(MAX_RESULTS)), answers);
+  const results = balanceStyles(scored.slice(0, MAX_RESULTS), scored.slice(MAX_RESULTS), answers);
+  return guaranteeCharacters(results, readingOnly.concat(scored.filter((e) => !results.includes(e))), answers);
 }
 
 function byRank(a, b) {
@@ -109,6 +110,39 @@ function byRank(a, b) {
     b.score / b.max - a.score / a.max ||
     b.tiebreak - a.tiebreak
   );
+}
+
+/**
+ * Two or more picked play styles mean "some of each", so each one gets up to
+ * two of the five slots (one each for three or more picks). A missing style
+ * swaps in its best title from below the top five, still above the cutoff,
+ * for the lowest result another style can spare.
+ */
+function balanceStyles(results, spare, answers) {
+  const keys = asList(answers.play_style);
+  if (keys.length < 2) return results;
+
+  const target = keys.length === 2 ? 2 : 1;
+  const count = (key) => results.filter((r) => styleHit(key, r.game)).length;
+
+  for (const key of [...keys].sort((x, y) => count(x) - count(y))) {
+    while (count(key) < target) {
+      const pick = spare.find((entry) => styleHit(key, entry.game) && !results.includes(entry));
+      if (!pick) break;
+      let swapped = false;
+      for (let i = results.length - 1; i >= 0; i -= 1) {
+        const row = results[i];
+        if (styleHit(key, row.game)) continue;
+        const needed = keys.some((k) => k !== key && styleHit(k, row.game) && count(k) <= target);
+        if (needed) continue;
+        results[i] = pick;
+        swapped = true;
+        break;
+      }
+      if (!swapped) break;
+    }
+  }
+  return results.sort(byRank);
 }
 
 /**
@@ -300,7 +334,9 @@ export function softScore(game, a) {
   if (pickedStyles.length) {
     const hits = pickedStyles.filter((style) => styleHit(style, game)).length;
     if (hits > 0) {
-      add(WEIGHTS.playStyle, 0.6 + 0.4 * (hits / pickedStyles.length));
+      // Any picked style is a full match: two picks mean "either", so a game
+      // tagged with both does not crowd out the ones that do one of them well.
+      add(WEIGHTS.playStyle, 1);
       reasons.push("플레이 스타일 일치");
     } else {
       add(WEIGHTS.playStyle, 0);
