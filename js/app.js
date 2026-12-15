@@ -10,6 +10,7 @@ import {
   SESSION_RANK,
 } from "./matching.js";
 import { withBase, GUIDE_LINKS } from "./site-paths.js";
+import { loadCoupangFeed, decorateResults } from "./coupang.js";
 
 const STEP_COUNT = 3;
 
@@ -236,6 +237,10 @@ function icon(name) {
 
 async function init() {
   app.setAttribute("data-booted", "1");
+  // 결과가 먼저 나와도 피드가 도착하면 카드에 버튼을 붙인다.
+  loadCoupangFeed().then(() => {
+    if (state.view === "results") decorateResults(app);
+  });
   const hasLanding = Boolean(landingMarkup);
   if (!hasLanding) {
     app.innerHTML = `<div class="loading">게임 목록을 불러오는 중…</div>`;
@@ -776,6 +781,7 @@ function renderResults() {
 }
 
 function bindResults() {
+  decorateResults(app);
   document.getElementById("btn-restart")?.addEventListener("click", () => {
     beginWizard();
   });

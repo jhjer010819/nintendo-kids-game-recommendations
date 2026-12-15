@@ -953,3 +953,32 @@ body::before {
     transform: scale(1);
   }
 }
+
+/* 쿠팡 파트너스 버튼과 고지 문구 */
+.coupang-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1.5px solid #cfd6df;
+  border-radius: 12px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.coupang-link:hover { border-color: var(--brand); color: var(--brand-text); }
+.coupang-link:focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 3px; }
+
+.coupang-disclosure {
+  margin: 14px 4px 0;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
