@@ -15,7 +15,7 @@ export function loadCoupangFeed() {
     loading = fetch(FEED_URL, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        feed = data && data.enabled && data.links ? data : null;
+        feed = data && data.enabled && (data.links || data.fallback) ? data : null;
         return feed;
       })
       .catch(() => null);
@@ -34,11 +34,13 @@ export function decorateResults(root) {
   root.querySelectorAll(".game-card[data-id]").forEach((card) => {
     if (card.querySelector(".coupang-link")) return;
     const id = card.getAttribute("data-id");
-    const link = feed.links[id];
-    if (!link || !link.url) return;
+    const link = (feed.links || {})[id] || {};
+    const fallback = feed.fallback && feed.fallback.url ? feed.fallback : null;
     const body = card.querySelector(".card-body") || card;
     const title = card.querySelector(".game-title")?.textContent || "";
     const product = link.product && link.product.image && link.product.url ? link.product : null;
+    // 맞는 상품이 없는 게임은 쿠팡의 "닌텐도 스위치 타이틀" 검색으로 보낸다.
+    if (!product && !fallback) return;
     const a = document.createElement("a");
     a.target = "_blank";
     a.rel = "sponsored nofollow noopener";
@@ -56,13 +58,13 @@ export function decorateResults(root) {
       a.querySelector("img").addEventListener("error", (event) => event.currentTarget.remove());
     } else {
       a.className = "coupang-link";
-      a.href = link.url;
-      a.innerHTML = `${escapeAttr(feed.label || "쿠팡에서 찾아보기")}<span aria-hidden="true"> ↗</span>`;
+      a.href = fallback.url;
+      a.innerHTML = `${escapeAttr(fallback.label || "쿠팡에서 스위치 타이틀 보러가기")}<span aria-hidden="true"> ↗</span>`;
     }
-    a.setAttribute("aria-label", `${title} ${product ? "쿠팡 상품 보기" : feed.label || "쿠팡에서 찾아보기"} (쿠팡 파트너스 광고, 새 창)`);
+    a.setAttribute("aria-label", `${title} ${product ? "쿠팡 상품 보기" : fallback.label} (쿠팡 파트너스 광고, 새 창)`);
     a.addEventListener("click", () => {
       if (typeof window.gtag === "function") {
-        window.gtag("event", "affiliate_click", { slot: `kidgame:result:${id}`, game_id: id, kind: product ? "product" : "search" });
+        window.gtag("event", "affiliate_click", { slot: `kidgame:result:${id}`, game_id: id, kind: product ? "product" : "switch_titles" });
       }
     });
     body.appendChild(a);
