@@ -38,16 +38,31 @@ export function decorateResults(root) {
     if (!link || !link.url) return;
     const body = card.querySelector(".card-body") || card;
     const title = card.querySelector(".game-title")?.textContent || "";
+    const product = link.product && link.product.image && link.product.url ? link.product : null;
     const a = document.createElement("a");
-    a.className = "coupang-link";
-    a.href = link.url;
     a.target = "_blank";
     a.rel = "sponsored nofollow noopener";
-    a.innerHTML = `${escapeAttr(feed.label || "쿠팡에서 가격 보기")}<span aria-hidden="true"> ↗</span>`;
-    a.setAttribute("aria-label", `${title} ${feed.label || "쿠팡에서 가격 보기"} (쿠팡 파트너스 광고, 새 창)`);
+    if (product) {
+      // 상품 사진 카드: 사진, 상품 이름, 로켓배송, "쿠팡에서 보기"
+      a.className = "coupang-link coupang-card";
+      a.href = product.url;
+      a.innerHTML = `
+        <img class="coupang-card-img" src="${escapeAttr(product.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade" width="72" height="72">
+        <span class="coupang-card-text">
+          <span class="coupang-card-name">${escapeAttr(product.name)}</span>
+          <span class="coupang-card-meta">${product.rocket ? '<span class="coupang-rocket">로켓배송</span>' : ""}<span class="coupang-card-go">쿠팡에서 보기 →</span></span>
+        </span>
+        <span class="coupang-ad">광고</span>`;
+      a.querySelector("img").addEventListener("error", (event) => event.currentTarget.remove());
+    } else {
+      a.className = "coupang-link";
+      a.href = link.url;
+      a.innerHTML = `${escapeAttr(feed.label || "쿠팡에서 찾아보기")}<span aria-hidden="true"> ↗</span>`;
+    }
+    a.setAttribute("aria-label", `${title} ${product ? "쿠팡 상품 보기" : feed.label || "쿠팡에서 찾아보기"} (쿠팡 파트너스 광고, 새 창)`);
     a.addEventListener("click", () => {
       if (typeof window.gtag === "function") {
-        window.gtag("event", "affiliate_click", { slot: `kidgame:result:${id}`, game_id: id });
+        window.gtag("event", "affiliate_click", { slot: `kidgame:result:${id}`, game_id: id, kind: product ? "product" : "search" });
       }
     });
     body.appendChild(a);
