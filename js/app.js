@@ -294,7 +294,7 @@ function renderLanding() {
       <section class="landing-hero" aria-label="시작">
         <div class="brand-mark" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></div>
         <p class="brand-eyebrow">유아부터 초등까지, 아이 성향에 맞춘</p>
-        <h1 class="brand-title">우리 아이 닌텐도 Guide</h1>
+        <h1 class="brand-title">우리 아이 닌텐도 가이드</h1>
         <p class="brand-sub">아이 연령과 성향에 딱 맞는 안전한 스위치 게임을 엄마·아빠가 직접 골라보세요.</p>
         <button type="button" class="btn btn-primary" id="btn-start">
           딱 맞는 게임 찾기 <i class="fa-solid fa-arrow-right"></i>
