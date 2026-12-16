@@ -3,7 +3,7 @@
  * Generates Vite multi-page HTML entries for About/Contact/Privacy/Terms and game guides.
  * Run: node scripts/generate-static-pages.mjs
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -108,7 +108,7 @@ function padGuideBody(g) {
     `폭력·자극 수위는 타이틀마다 다릅니다. ${g.title}는 닌텐도 패밀리 라인에 가까운 연출을 기본으로 하지만, 온라인·대전·퍼즐 난이도 등 부가 요소가 스트레스를 키울 수 있습니다. 가정 규칙(하루 플레이 시간, 음성 채팅 여부, 어려움 설정)을 미리 정해 두면 갈등이 줄어듭니다.`,
     `조작은 초보 모드·자동 조준·보조 기능이 있는 경우 먼저 켜 보세요. 부모가 헬퍼로 들어가 이동만 도와주거나, 어려운 구간만 대신 클리어하는 방식도 효과적입니다. 반대로 아이가 능숙하다면 자유도 높은 탐험·수집 목표를 주어 자기 주도성을 키울 수 있습니다.`,
     `하드웨어는 Switch / Switch OLED / Switch 2 / Lite 호환 여부를 확인하세요. 모션 필수 타이틀은 Lite에서 체험이 달라질 수 있고, TV 모드와 휴대 모드의 조작감·시야도 다릅니다. 구매 전 중고·다운로드 버전·확장팩 유무도 예산 계획에 넣으면 좋습니다.`,
-    `이 글은 닌텐도 게임 추천 학부모 가이드의 일부입니다. 실제 플레이 시간·지역 심의 등급·최신 업데이트는 공식 정보를 함께 확인해 주세요. 우리 아이 닌텐도 Guide 위저드에서 연령·읽기·조작·좌절·폭력 허용·협동 방식을 입력하면 ${g.title}가 맞춤 추천 목록에 포함되는지 바로 비교할 수 있습니다.`,
+    `이 글은 우리 아이 닌텐도 Guide 학부모 가이드의 일부입니다. 실제 플레이 시간·지역 심의 등급·최신 업데이트는 공식 정보를 함께 확인해 주세요. 우리 아이 닌텐도 Guide 위저드에서 연령·읽기·조작·좌절·폭력 허용·협동 방식을 입력하면 ${g.title}가 맞춤 추천 목록에 포함되는지 바로 비교할 수 있습니다.`,
     `정리하면, ${g.title}는 ‘아이 성향에 맞는지’가 핵심입니다. 꾸미기·탐험·스포츠·퍼즐 중 어디에 가까운지, 실패를 얼마나 참는지, 부모와 같은 화면을 나누고 싶은지를 기준으로 고르면 실패 구매를 줄일 수 있습니다. 아래 관련 가이드와 추천 위저드를 함께 활용해 보세요.`,
   ];
   let text = blocks.join("\n\n");
@@ -118,18 +118,52 @@ function padGuideBody(g) {
   return text;
 }
 
+const YEAR = 2026;
+
+/** 모든 페이지 공통 위쪽 바. 오른쪽 "메뉴"를 누르면 고르는 법과 마이멜로의 다른 도구가 나온다(js/site-menu.js). */
+export function siteBar(prefix) {
+  return `<!-- site-bar:start -->
+  <header class="site-bar">
+    <a class="site-bar-home" href="${prefix}index.html">우리 아이 닌텐도 Guide</a>
+    <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-menu">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i><span>메뉴</span>
+    </button>
+  </header>
+  <div class="site-menu-backdrop" hidden></div>
+  <nav id="site-menu" class="site-menu" aria-label="메뉴" hidden>
+    <div class="site-menu-head">
+      <p class="site-menu-title">메뉴</p>
+      <button type="button" class="site-menu-close" aria-label="메뉴 닫기"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <a class="site-menu-item" href="${prefix}index.html"><span class="site-menu-ico" aria-hidden="true">🎮</span><span><b>아이 맞춤 게임 찾기</b><small>질문 몇 개로 게임 추천받기</small></span></a>
+    <a class="site-menu-item" href="${prefix}guide.html"><span class="site-menu-ico" aria-hidden="true">📖</span><span><b>스위치 게임 고르는 법</b><small>고를 때 볼 4가지와 자주 묻는 질문</small></span></a>
+    <p class="site-menu-group">마이멜로의 다른 도구</p>
+    <a class="site-menu-item" href="https://timetable.mymallow.cloud/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">📅</span><span><b>초등 시간표 만들기</b><small>학교·학원 일정을 한 장으로</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
+    <a class="site-menu-item" href="https://fieldtrip.mymallow.cloud/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">✏️</span><span><b>체험학습 문장 메이커</b><small>신청서·보고서 문장 자동 완성</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
+    <a class="site-menu-item" href="https://mymallow.cloud/quiz/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">🧩</span><span><b>아이 퀴즈</b><small>학년별 초성 퀴즈 놀이</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
+    <a class="site-menu-item" href="https://mymallow.cloud/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">🏠</span><span><b>마이멜로 홈</b><small>육아·교육 도구와 글 모음</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
+  </nav>
+  <!-- site-bar:end -->`;
+}
+
+/** 모든 페이지 공통 푸터. 소개·정책 링크는 여기에만 둔다. */
+export function siteFooter(prefix) {
+  return `<!-- site-footer:start -->
+  <footer class="site-footer quiet-footer">
+    <nav aria-label="푸터">
+      <a href="${prefix}about.html">소개</a>
+      <a href="${prefix}contact.html">문의</a>
+      <a href="${prefix}privacy.html">개인정보처리방침</a>
+      <a href="${prefix}terms.html">이용약관</a>
+    </nav>
+    <p class="footer-note">© ${YEAR} <a href="https://mymallow.cloud/" rel="noopener">마이멜로(MyMallow)</a></p>
+  </footer>
+  <!-- site-footer:end -->`;
+}
+
 function siteChrome({ title, description, active, body, jsonLd, nest = "" }) {
   const asset = nest ? "../" : "./";
-  const home = nest ? "../index.html" : "./index.html";
-  const about = nest ? "../about.html" : "./about.html";
-  const contact = nest ? "../contact.html" : "./contact.html";
-  const privacy = nest ? "../privacy.html" : "./privacy.html";
-  const terms = nest ? "../terms.html" : "./terms.html";
-  // Game detail pages are renewed separately and keep their current footer.
-  const quiz = nest
-    ? ""
-    : `\n      <a href="https://mymallow.cloud/quiz/" rel="noopener noreferrer">퀴즈</a>`;
-  return `<!DOCTYPE html>
+    return `<!DOCTYPE html>
 <html lang="ko">
 <head>
 <!-- Google tag (gtag.js) -->
@@ -154,28 +188,13 @@ function siteChrome({ title, description, active, body, jsonLd, nest = "" }) {
   ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
 </head>
 <body class="seo-page">
-  <header class="seo-topbar">
-    <a class="seo-home" href="${home}">우리 아이 닌텐도 Guide</a>
-    <nav class="seo-topnav" aria-label="보조 메뉴">
-      <a href="${about}" ${active === "about" ? 'aria-current="page"' : ""}>소개</a>
-      <a href="${contact}" ${active === "contact" ? 'aria-current="page"' : ""}>문의</a>
-      <a href="${privacy}" ${active === "privacy" ? 'aria-current="page"' : ""}>개인정보</a>
-      <a href="${terms}" ${active === "terms" ? 'aria-current="page"' : ""}>이용약관</a>
-    </nav>
-  </header>
+  ${siteBar(asset)}
   <main class="seo-main">
 ${body}
   </main>
-  <footer class="site-footer quiet-footer">
-    <nav aria-label="푸터">
-      <a href="${about}">About</a>
-      <a href="${contact}">Contact</a>
-      <a href="${privacy}">Privacy Policy</a>
-      <a href="${terms}">Terms</a>${quiz}
-    </nav>
-    <p class="footer-note">닌텐도 게임 추천 · 마이멜로(MyMallow)</p>
-  </footer>
+  ${siteFooter(asset)}
   <script type="module" src="${asset}js/seo-page.js"></script>
+  <script type="module" src="${asset}js/site-menu.js"></script>
 </body>
 </html>
 `;
@@ -188,25 +207,25 @@ writeFileSync(
   siteChrome({
     title: "소개",
     description:
-      "마이멜로(MyMallow)가 운영하는 닌텐도 게임 추천 소개 — 학부모가 아이 성향에 맞는 스위치 게임을 고르도록 돕는 추천 가이드입니다.",
+      "마이멜로(MyMallow)가 운영하는 우리 아이 닌텐도 Guide 소개 — 학부모가 아이 성향에 맞는 스위치 게임을 고르도록 돕는 추천 가이드입니다.",
     active: "about",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "AboutPage",
-      name: "닌텐도 게임 추천 소개",
-      isPartOf: { "@type": "WebSite", name: "닌텐도 게임 추천" },
+      name: "우리 아이 닌텐도 Guide 소개",
+      isPartOf: { "@type": "WebSite", name: "우리 아이 닌텐도 Guide" },
       publisher: { "@type": "Organization", name: "마이멜로", alternateName: "MyMallow" },
     },
     body: `    <article class="seo-article">
-      <h1>닌텐도 게임 추천</h1>
-      <p><strong>마이멜로(MyMallow)</strong>가 만드는 닌텐도 게임 추천은 학부모가 아이의 연령·읽기·조작·좌절 저항력·폭력 허용·협동 방식·하드웨어를 입력하면, 닌텐도 스위치 타이틀을 맞춤 추천하는 가이드입니다. 상업적 리뷰 순위를 그대로 옮기기보다, 가정에서 실제로 플레이할 때 생기는 갈등 지점(실패, 저장, 모션, Lite 호환)을 먼저 봅니다.</p>
+      <h1>우리 아이 닌텐도 Guide</h1>
+      <p><strong>마이멜로(MyMallow)</strong>가 만드는 우리 아이 닌텐도 Guide는 학부모가 아이의 연령·읽기·조작·좌절 저항력·폭력 허용·협동 방식·하드웨어를 입력하면, 닌텐도 스위치 타이틀을 맞춤 추천하는 가이드입니다. 상업적 리뷰 순위를 그대로 옮기기보다, 가정에서 실제로 플레이할 때 생기는 갈등 지점(실패, 저장, 모션, Lite 호환)을 먼저 봅니다.</p>
       <h2>우리가 중요하게 보는 것</h2>
       <ul>
         <li>아이 눈높이: 읽기와 조작이 게임 재미를 가로막지 않는지</li>
         <li>부모 안심: 폭력·자극·온라인 요소의 상한</li>
         <li>함께 놀이: 헬퍼·파티·솔로 중 가정에 맞는 협동 형태</li>
       </ul>
-      <p>추천 위저드와 게임 카탈로그 매칭이 핵심이며, 타이틀별 심층 가이드는 구매 전 점검 포인트를 정리해 둡니다. 문의는 <a href="./contact.html">Contact</a>로 남겨 주세요.</p>
+      <p>추천 위저드와 게임 카탈로그 매칭이 핵심이며, 타이틀별 심층 가이드는 구매 전 점검 포인트를 정리해 둡니다. 문의는 <a href="./contact.html">문의 페이지</a>에 남겨 주세요.</p>
       <p><a class="seo-cta" href="./index.html">아이 맞춤 게임 찾기</a></p>
     </article>`,
   }),
@@ -216,14 +235,14 @@ writeFileSync(
   join(root, "contact.html"),
   siteChrome({
     title: "문의",
-    description: "마이멜로(MyMallow)가 운영하는 닌텐도 게임 추천 문의 — 콘텐츠·오류 제보·협업 연락처입니다.",
+    description: "마이멜로(MyMallow)가 운영하는 우리 아이 닌텐도 Guide 문의 — 콘텐츠·오류 제보·협업 연락처입니다.",
     active: "contact",
     body: `    <article class="seo-article">
       <h1>문의</h1>
       <p>가이드 문구 수정, 게임 데이터 오류, 협업 제안은 아래로 연락해 주세요.</p>
       <ul>
         <li>이메일: <a href="mailto:contact@mymallow.cloud">contact@mymallow.cloud</a></li>
-        <li>서비스: 닌텐도 게임 추천 · 운영: 마이멜로(MyMallow)</li>
+        <li>서비스: 우리 아이 닌텐도 Guide · 운영: 마이멜로(MyMallow)</li>
         <li>GitHub: <a href="https://github.com/jhjer010819/nintendo-kids-game-recommendations" rel="noopener">nintendo-kids-game-recommendations</a></li>
       </ul>
       <p>개인정보 처리 방침은 <a href="./privacy.html">Privacy Policy</a>, 이용약관은 <a href="./terms.html">Terms</a>를 참고해 주세요.</p>
@@ -236,11 +255,11 @@ writeFileSync(
   siteChrome({
     title: "개인정보 처리방침",
     description:
-      "마이멜로(MyMallow)가 운영하는 닌텐도 게임 추천 개인정보 처리방침 — 정적 사이트 운영과 관련한 수집·이용 안내입니다.",
+      "마이멜로(MyMallow)가 운영하는 우리 아이 닌텐도 Guide 개인정보 처리방침 — 정적 사이트 운영과 관련한 수집·이용 안내입니다.",
     active: "privacy",
     body: `    <article class="seo-article">
       <h1>개인정보 처리방침</h1>
-      <p>마이멜로(MyMallow)가 운영하는 닌텐도 게임 추천은 브라우저에서 동작하는 정적 웹페이지입니다. 추천 위저드 응답은 기본적으로 기기 안에서만 사용되며, 별도의 회원 가입 데이터베이스에 저장하지 않습니다.</p>
+      <p>마이멜로(MyMallow)가 운영하는 우리 아이 닌텐도 Guide는 브라우저에서 동작하는 정적 웹페이지입니다. 추천 위저드 응답은 기본적으로 기기 안에서만 사용되며, 별도의 회원 가입 데이터베이스에 저장하지 않습니다.</p>
       <h2>수집하는 정보</h2>
       <p>사이트 이용 과정에서 호스팅·접속 환경에 따라 IP, 브라우저 종류 등 일반적인 접속 로그가 남을 수 있습니다. 광고·분석 도구를 사용하는 경우 해당 서비스의 쿠키·기기 식별자가 수집될 수 있으며, 세부 정책은 각 제공자의 안내를 따릅니다.</p>
       <h2>문의</h2>
@@ -255,11 +274,11 @@ writeFileSync(
   siteChrome({
     title: "이용약관",
     description:
-      "마이멜로(MyMallow)가 운영하는 닌텐도 게임 추천 이용약관 — 서비스 이용 조건과 면책 안내입니다.",
+      "마이멜로(MyMallow)가 운영하는 우리 아이 닌텐도 Guide 이용약관 — 서비스 이용 조건과 면책 안내입니다.",
     active: "terms",
     body: `    <article class="seo-article">
       <h1>이용약관</h1>
-      <p>본 약관은 마이멜로(MyMallow)가 제공하는 「닌텐도 게임 추천」(이하 “서비스”)의 이용 조건을 정합니다. 서비스를 이용하시면 본 약관에 동의한 것으로 봅니다.</p>
+      <p>본 약관은 마이멜로(MyMallow)가 제공하는 「우리 아이 닌텐도 Guide」(이하 “서비스”)의 이용 조건을 정합니다. 서비스를 이용하시면 본 약관에 동의한 것으로 봅니다.</p>
       <h2>1. 서비스 내용</h2>
       <p>서비스는 학부모가 입력한 아이 성향·환경 정보를 바탕으로 닌텐도 스위치 등 게임 타이틀을 참고용으로 추천하고, 관련 가이드 글을 제공합니다. 회원 가입 없이 브라우저에서 이용할 수 있는 정보 제공형 웹사이트입니다.</p>
       <h2>2. 추천의 성격</h2>
@@ -304,7 +323,7 @@ for (const g of GUIDES) {
       <p class="guide-kicker">인기 닌텐도 게임 부모용 심층 가이드</p>
       <h1>${g.emoji} ${g.title}</h1>
       <p class="guide-lead">${g.summary}</p>
-      <p class="guide-meta">권장 연령 참고: ${g.age} · 닌텐도 게임 추천 학부모 가이드</p>
+      <p class="guide-meta">권장 연령 참고: ${g.age} · 우리 아이 닌텐도 Guide 학부모 가이드</p>
       ${bodyText
         .split("\n\n")
         .map((p) => {
@@ -325,4 +344,34 @@ for (const g of GUIDES) {
   );
 }
 
-console.log(`Wrote about/contact/privacy + ${GUIDES.length} game guides`);
+writeFileSync(
+  join(root, "guide.html"),
+  siteChrome({
+    title: "스위치 게임 고르는 법",
+    description:
+      "아이에게 맞는 닌텐도 스위치 게임을 고르는 법 — 아이 눈높이, 우리 집 안전선, 함께 놀기, 가진 기기 4가지와 자주 묻는 질문.",
+    active: "guide",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: "우리 아이 스위치 게임, 이렇게 고르면 좋아요",
+      inLanguage: "ko-KR",
+      publisher: { "@type": "Organization", name: "마이멜로", alternateName: "MyMallow" },
+    },
+    body: `    <div class="seo-article choose-guide">
+${readFileSync(join(root, "scripts", "content", "choose-guide.html"), "utf8").trimEnd()}
+      <p><a class="seo-cta" href="./index.html">아이 맞춤 게임 찾기</a></p>
+    </div>`,
+  }),
+);
+
+// 랜딩(index.html)의 위쪽 바와 푸터도 같은 내용으로 맞춘다.
+{
+  const indexPath = join(root, "index.html");
+  let html = readFileSync(indexPath, "utf8");
+  html = html.replace(/<!-- site-bar:start -->[\s\S]*?<!-- site-bar:end -->/, siteBar("./"));
+  html = html.replace(/<!-- site-footer:start -->[\s\S]*?<!-- site-footer:end -->/, siteFooter("./"));
+  writeFileSync(indexPath, html);
+}
+
+console.log(`Wrote about/contact/privacy/terms/guide + ${GUIDES.length} game guides, synced index.html chrome`);

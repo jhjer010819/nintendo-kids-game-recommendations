@@ -52,6 +52,7 @@ export default defineConfig({
         contact: resolve(rootDir, "contact.html"),
         privacy: resolve(rootDir, "privacy.html"),
         terms: resolve(rootDir, "terms.html"),
+        guide: resolve(rootDir, "guide.html"),
         ...gameHtmlInputs(),
       },
     },
