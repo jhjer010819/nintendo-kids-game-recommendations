@@ -9,12 +9,10 @@ import {
   READING_RANK,
   SESSION_RANK,
 } from "./matching.js";
-import { withBase, GUIDE_LINKS } from "./site-paths.js";
 import { loadCoupangFeed, decorateResults } from "./coupang.js";
 
 const STEP_COUNT = 3;
 
-const guideSlugs = new Set(GUIDE_LINKS.map((g) => g.slug));
 
 const WIZARD = [
   {
@@ -740,8 +738,6 @@ function resultCard(item, index) {
   const game = item.game;
   const notes = cautionNotes(game, state.answers);
   const top = index === 0;
-  const href = guideSlugs.has(game.guide_slug) ? withBase(`games/${game.guide_slug}.html`) : "";
-  const cta = href ? `<a class="guide-link" href="${href}">부모 가이드 전체 보기</a>` : "";
   // Same height as the two-line 엄마 안심 지수 badge beside it.
   const badge = `<span class="rank-pill" aria-label="추천 ${index + 1}위">${index + 1}위</span>`;
   const safety = safetyIndex(game, state.answers);
@@ -763,7 +759,6 @@ function resultCard(item, index) {
         ${matchReasonsHtml(item.reasons, game, state.answers)}
         ${safetyHtml(safety)}
         ${cautionHtml(notes)}
-        ${cta}
       </div>
     </article>`;
 }
