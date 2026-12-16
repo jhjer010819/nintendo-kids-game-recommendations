@@ -212,6 +212,8 @@ const state = {
   results: [],
   lastPicked: {},
   busy: false,
+  // 공유 링크로 들어와 본 결과인지
+  shared: false,
 };
 
 const app = document.getElementById("app");
@@ -242,7 +244,9 @@ async function init() {
     if (state.view === "results") decorateResults(app);
   });
   const hasLanding = Boolean(landingMarkup);
-  if (!hasLanding) {
+  if (sharedParams()) {
+    app.innerHTML = `<div class="loading">공유받은 추천을 불러오는 중…</div>`;
+  } else if (!hasLanding) {
     app.innerHTML = `<div class="loading">게임 목록을 불러오는 중…</div>`;
   } else {
     bindLanding();
@@ -260,6 +264,7 @@ async function init() {
     console.error(err);
     return;
   }
+  if (openSharedResult()) return;
   if (startRequested) {
     beginWizard();
     return;
@@ -763,18 +768,147 @@ function resultCard(item, index) {
     </article>`;
 }
 
+/* ===== 결과 공유: 고른 답과 추천된 게임을 주소에 담는다 ===== */
+
+const MAX_SHARED = 8;
+const SUMMARY_KEYS = ["age", "reading", "control", "violence", "hardware", "coop_mode"];
+
+function allGroups() {
+  return WIZARD.flatMap((step) => step.groups);
+}
+
+function sharedParams() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("g") ? params : null;
+}
+
+function shareUrl() {
+  const params = new URLSearchParams();
+  for (const group of allGroups()) {
+    const value = state.answers[group.id];
+    if (Array.isArray(value) ? value.length : value) {
+      params.set(group.id, Array.isArray(value) ? value.join(",") : value);
+    }
+  }
+  params.set("g", state.results.map((item) => item.game.id).join(","));
+  // 쉼표는 그대로 두어 주소를 읽기 쉽게 한다.
+  return `${window.location.origin}${window.location.pathname}?${params.toString().replace(/%2C/g, ",")}`;
+}
+
+/** 공유 주소에서 답을 읽는다. 지금 선택지에 없는 값은 버린다(나이에 따라 캐릭터 목록이 바뀌어서 순서대로 읽는다). */
+function readSharedAnswers(params) {
+  const saved = state.answers;
+  const answers = blankAnswers();
+  state.answers = answers;
+  for (const group of allGroups()) {
+    const raw = params.get(group.id);
+    if (!raw) continue;
+    const allowed = new Set(groupOptions(group).map((opt) => opt.value));
+    const picked = raw.split(",").filter((value) => allowed.has(value));
+    if (group.multi) answers[group.id] = picked;
+    else if (picked.length) answers[group.id] = picked[0];
+  }
+  state.answers = saved;
+  return answers;
+}
+
+function openSharedResult() {
+  const params = sharedParams();
+  if (!params) return false;
+  const byId = new Map(state.games.map((game) => [game.id, game]));
+  const ids = [...new Set(params.get("g").split(","))].filter((id) => byId.has(id)).slice(0, MAX_SHARED);
+  if (!ids.length) {
+    history.replaceState(null, "", window.location.pathname);
+    app.innerHTML = renderLanding();
+    bindLanding();
+    return true;
+  }
+  const answers = readSharedAnswers(params);
+  // 같은 답으로 다시 계산해 "이렇게 맞아요" 이유를 붙인다. 게임 목록과 순서는 보낸 사람이 본 그대로.
+  const matched = new Map(matchGames(state.games, answers).map((entry) => [entry.game.id, entry]));
+  state.answers = answers;
+  state.results = ids.map((id) => matched.get(id) || { game: byId.get(id), reasons: [] });
+  state.shared = true;
+  state.view = "results";
+  state.slide = "forward";
+  render();
+  if (typeof window.gtag === "function") window.gtag("event", "shared_result_open", { games: ids.length });
+  return true;
+}
+
+function sharedSummary() {
+  const groups = allGroups();
+  const labels = [];
+  for (const key of SUMMARY_KEYS) {
+    const group = groups.find((g) => g.id === key);
+    const value = state.answers[key];
+    const values = Array.isArray(value) ? value : value ? [value] : [];
+    for (const v of values) {
+      const opt = groupOptions(group).find((o) => o.value === v);
+      if (opt) labels.push(opt.summary || opt.label);
+    }
+  }
+  return labels;
+}
+
+function showToast(message) {
+  let toast = document.querySelector(".share-toast");
+  if (!toast) {
+    toast = document.createElement("p");
+    toast.className = "share-toast";
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("is-on");
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("is-on"), 2200);
+}
+
+async function onShare() {
+  const url = shareUrl();
+  const text = `우리 아이 맞춤형 스위치 게임 ${state.results.length}개`;
+  const track = (method) => {
+    if (typeof window.gtag === "function") window.gtag("event", "share", { method, content_type: "result", shared_view: state.shared });
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: text, text, url });
+      track("share_sheet");
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    track("copy");
+    showToast("링크를 복사했어요");
+  } catch {
+    window.prompt("이 링크를 복사해 주세요", url);
+  }
+}
+
 function renderResults() {
   const slide = state.slide === "back" ? "slide-back" : "slide-forward";
   const list = state.results.length
     ? state.results.map((item, index) => resultCard(item, index)).join("")
     : `<div class="game-card empty-card"><p class="pitch">이 조건에 맞는 게임이 충분하지 않아요. 나이·폭력·기기를 조금만 넓혀 보세요.</p></div>`;
+  const tags = state.shared ? sharedSummary() : [];
+  const banner = state.shared
+    ? `<div class="shared-banner"><p class="shared-kicker">공유받은 추천이에요</p>${
+        tags.length ? `<p class="shared-tags">${tags.map((t) => escapeHtml(t)).join(" · ")}</p>` : ""
+      }</div>`
+    : "";
   return `
     <div class="flow results-flow">
       <div class="step-stage">
         <div class="step-body ${slide}">
           <h1 class="flow-title results-title">우리 아이 게임 추천</h1>
+          ${banner}
           <div class="result-list">${list}</div>
-          <button type="button" class="restart-btn" id="btn-restart">다시하기</button>
+          ${state.results.length ? `<button type="button" class="share-btn" id="btn-share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>공유하기</button>` : ""}
+          <button type="button" class="restart-btn" id="btn-restart">${state.shared ? "우리 아이로 다시 추천받기" : "다시하기"}</button>
         </div>
       </div>
     </div>`;
@@ -782,7 +916,12 @@ function renderResults() {
 
 function bindResults() {
   decorateResults(app);
+  document.getElementById("btn-share")?.addEventListener("click", onShare);
   document.getElementById("btn-restart")?.addEventListener("click", () => {
+    if (state.shared) {
+      state.shared = false;
+      history.replaceState(null, "", window.location.pathname);
+    }
     beginWizard();
   });
 }

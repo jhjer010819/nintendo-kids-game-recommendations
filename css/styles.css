@@ -1199,3 +1199,71 @@ body::before {
 
 .footer-note a { color: inherit; text-decoration: none; }
 .footer-note a:hover { text-decoration: underline; }
+
+/* ===== 결과 공유 ===== */
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.share-btn:active { transform: scale(0.985); }
+.share-btn:focus-visible { outline: 2px solid var(--flow-ink); outline-offset: 3px; }
+
+.share-btn + .restart-btn { margin-top: 10px; }
+
+.shared-banner {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(17, 24, 39, 0.06);
+}
+
+.shared-kicker {
+  margin: 0;
+  color: var(--brand-text);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.shared-tags {
+  margin: 4px 0 0;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 70;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.88);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.share-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
