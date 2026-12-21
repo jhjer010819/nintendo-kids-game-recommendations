@@ -426,3 +426,13 @@
   .rf-thumb-post { width: 72px; }
   .rf-desc { font-size: 13px; line-height: 20px; }
 }
+
+.rf-meta-naver {
+  color: #03a94d;
+  font-weight: 700;
+}
+
+.result-guide {
+  margin: 2rem 0 0;
+  padding: 0;
+}

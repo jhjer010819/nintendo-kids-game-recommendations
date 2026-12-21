@@ -2,6 +2,8 @@
  * "같이 보면 좋은": 메인 사이트(mymallow.cloud)가 만든 추천 목록을 맨 아래에 보여 준다.
  * HTML에 이미 들어 있는 기본 목록을, 불러온 최신 목록으로 바꾼다. 불러오지 못하면 기본 목록을 그대로 둔다.
  */
+import { naverGuideRowHtml } from "./naver-guide.js";
+
 const TOOL_ID = "kidgame";
 const RELATED_URL = "https://mymallow.cloud/tools/related.json";
 
@@ -71,7 +73,11 @@ function row(item, kind) {
 function paint(section, entry) {
   const list = section.querySelector(".rf-list");
   if (!list) return;
+  // 네이버 가이드 글은 불러온 목록과 상관없이 맨 위에 고정한다.
+  const pinned = document.createElement("template");
+  pinned.innerHTML = naverGuideRowHtml();
   list.replaceChildren(
+    pinned.content.firstElementChild,
     ...entry.tools.map((item) => row(item, "tool")),
     ...entry.posts.map((item) => row(item, "post")),
   );

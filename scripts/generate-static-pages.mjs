@@ -142,6 +142,8 @@ export function siteBar(prefix) {
     <a class="site-menu-item" href="https://fieldtrip.mymallow.cloud/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">✏️</span><span><b>체험학습 문장 메이커</b><small>신청서·보고서 문장 자동 완성</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
     <a class="site-menu-item" href="https://mymallow.cloud/quiz/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">🧩</span><span><b>아이 퀴즈</b><small>학년별 초성 퀴즈 놀이</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
     <a class="site-menu-item" href="https://mymallow.cloud/" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">🏠</span><span><b>마이멜로 홈</b><small>육아·교육 도구와 글 모음</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
+    <p class="site-menu-group">가이드 글</p>
+    <a class="site-menu-item" href="https://blog.naver.com/life_note26/224460568002" target="_blank" rel="noopener"><span class="site-menu-ico" aria-hidden="true">📝</span><span><b>게임 잘 모르는 엄마들을 위한 닌텐도 게임 추천 가이드</b><small>네이버 블로그 · 게임 기획자 엄마가 쓴 고르는 기준</small></span><i class="fa-solid fa-arrow-up-right-from-square site-menu-out" aria-hidden="true"></i></a>
   </nav>
   <!-- site-bar:end -->`;
 }

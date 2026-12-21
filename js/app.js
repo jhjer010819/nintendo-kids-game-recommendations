@@ -10,6 +10,7 @@ import {
   SESSION_RANK,
 } from "./matching.js";
 import { loadCoupangFeed, decorateResults } from "./coupang.js";
+import { naverGuideRowHtml } from "./naver-guide.js";
 
 const STEP_COUNT = 3;
 
@@ -904,6 +905,10 @@ function renderResults() {
           <div class="result-list">${list}</div>
           ${state.results.length ? `<button type="button" class="share-btn" id="btn-share"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>공유하기</button>` : ""}
           <button type="button" class="restart-btn" id="btn-restart">${state.shared ? "우리 아이로 다시 추천받기" : "다시하기"}</button>
+          <section class="rf result-guide" aria-labelledby="result-guide-heading">
+            <h2 id="result-guide-heading" class="rf-title">게임 고르기가 아직 어렵다면</h2>
+            <div class="rf-list">${naverGuideRowHtml()}</div>
+          </section>
         </div>
       </div>
     </div>`;
